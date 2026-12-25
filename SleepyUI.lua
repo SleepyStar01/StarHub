@@ -6421,23 +6421,23 @@ function StarHubUI:CreateWindow(config)
         end
         
         -- Window drag
-        if dragging and isMove then
+        if dragging and isMove and Window.MainFrame then
             local delta = input.Position - dragStart
-            tw(Window.MainFrame, TweenInfo.new(0.1), { Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y) })
+            Window.MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
         end
         
         -- MinIcon drag
-        if dragMin and isMove then
+        if dragMin and isMove and Window.MinIcon then
             local delta = input.Position - dragMinStart
-            tw(Window.MinIcon, TweenInfo.new(0.1), { Position = UDim2.new(startMinPos.X.Scale, startMinPos.X.Offset + delta.X, startMinPos.Y.Scale, startMinPos.Y.Offset + delta.Y) })
+            Window.MinIcon.Position = UDim2.new(startMinPos.X.Scale, startMinPos.X.Offset + delta.X, startMinPos.Y.Scale, startMinPos.Y.Offset + delta.Y)
         end
         
         -- Window resize
-        if resizing and isMove then
+        if resizing and isMove and Window.MainFrame then
             local delta = input.Position - resizeStart
             local newX = math.clamp(startSize.X.Offset + delta.X, 400, 1000)
             local newY = math.clamp(startSize.Y.Offset + delta.Y, 250, 800)
-            tw(Window.MainFrame, TweenInfo.new(0.1), { Size = UDim2.new(0, newX, 0, newY) })
+            Window.MainFrame.Size = UDim2.new(0, newX, 0, newY)
         end
     end))
     
@@ -6463,10 +6463,16 @@ function StarHubUI:CreateWindow(config)
     
     -- Overlay click logic (shared)
     local _overlayClickHandler = nil
+    local _lastOverlayCloseTime = 0
     
     local function closeOverlays()
         Overlay.Visible = false
-        _overlayClickHandler = nil
+        _lastOverlayCloseTime = os.clock()
+        if _overlayClickHandler then
+            local h = _overlayClickHandler
+            _overlayClickHandler = nil
+            pcall(h)
+        end
         for _, child in ipairs(Overlay:GetChildren()) do
             if child:IsA("Frame") then child.Visible = false end
         end
@@ -6478,7 +6484,6 @@ function StarHubUI:CreateWindow(config)
     end
 
     addConnection(Overlay.MouseButton1Click:Connect(function()
-        if _overlayClickHandler then _overlayClickHandler() end
         closeOverlays()
     end))
     
@@ -6556,18 +6561,17 @@ function StarHubUI:CreateWindow(config)
         end
     end))
     
-    addConnection(TopBar.InputBegan:Connect(function(input, gpe)
-        if gpe then return end
+    TopBar.Active = true
+    local function startDrag(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
             dragging = true
             dragStart = input.Position
             startPos = MainFrame.Position
             dragInput = input
         end
-    end))
-    addConnection(TopBar.InputEnded:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging = false end
-    end))
+    end
+    addConnection(TopBar.InputBegan:Connect(startDrag))
+    addConnection(TitleLbl.InputBegan:Connect(startDrag))
     
     local ResizeBtn = new("Frame", { Size = UDim2.new(0, 15, 0, 15), Position = UDim2.new(1, -15, 1, -15), BackgroundTransparency = 1, ZIndex = 10 }, MainFrame)
     local resIcon = new("ImageLabel", { Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Image = "rbxassetid://10734924532", ImageColor3 = Theme.TextDim }, ResizeBtn)
@@ -6593,8 +6597,14 @@ function StarHubUI:CreateWindow(config)
         -- Handle Keybind logic
         if not gpe and input.UserInputType == Enum.UserInputType.Keyboard then
             for _, component in pairs(ComponentsRegistry) do
-                if component.Type == 'Keybind' and component.IsListening and component.IsListening() then
-                    component.Func(input.KeyCode, false) -- NOT silent, triggers callback
+                if component.Type == 'Keybind' then
+                    if component.IsListening and component.IsListening() then
+                        -- Rebind: the user is waiting for a new key
+                        component.Func(input.KeyCode, false)
+                    elseif component.CurrentKey == input.KeyCode then
+                        -- Fire: the bound key was pressed, invoke the user callback
+                        if component.Callback then safeCall(component.Callback, input.KeyCode) end
+                    end
                 end
             end
         end
@@ -6905,7 +6915,13 @@ function StarHubUI:CreateWindow(config)
             local Lbl = new("TextLabel", { Size = UDim2.new(1, -10, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = text, TextColor3 = Theme.TextDim, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true }, Holder)
             
             local comp = {
-                Set = function(t) Lbl.Text = t end,
+                Set = function(self, t)
+                    if t == nil and type(self) == "string" then
+                        Lbl.Text = self
+                    else
+                        Lbl.Text = tostring(t or "")
+                    end
+                end,
                 Destroy = function() Holder:Destroy() end
             }
             comp.SetText = comp.Set
@@ -6918,10 +6934,10 @@ function StarHubUI:CreateWindow(config)
             local f = new("Frame", { Size = UDim2.new(1, 0, 0, 36), BackgroundColor3 = Theme.Element }, targetParent)
             corner(f, UDim.new(0, 6))
             stroke(f)
-            local title = new("TextLabel", { Size = UDim2.new(1, -150, 0, 16), Position = UDim2.new(0, 10, 0, 10), BackgroundTransparency = 1, Text = cfg.Title or "Element", TextColor3 = Theme.Text, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left }, f)
+            local title = new("TextLabel", { Size = UDim2.new(1, -220, 0, 16), Position = UDim2.new(0, 10, 0, 10), BackgroundTransparency = 1, Text = cfg.Title or "Element", TextColor3 = Theme.Text, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left }, f)
             if cfg.Desc or cfg.Description then
                 title.Position = UDim2.new(0, 10, 0, 5)
-                new("TextLabel", { Size = UDim2.new(1, -150, 0, 14), Position = UDim2.new(0, 10, 0, 20), BackgroundTransparency = 1, Text = cfg.Desc or cfg.Description, TextColor3 = Theme.TextDim, TextSize = 11, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left }, f)
+                new("TextLabel", { Size = UDim2.new(1, -220, 0, 14), Position = UDim2.new(0, 10, 0, 20), BackgroundTransparency = 1, Text = cfg.Desc or cfg.Description, TextColor3 = Theme.TextDim, TextSize = 11, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left }, f)
             end
             attachTooltip(f, cfg.Tooltip)
             return f
@@ -6999,11 +7015,16 @@ function StarHubUI:CreateWindow(config)
             addConnection(ToggleBtn.MouseButton1Click:Connect(function() setState(not state, false) end))
             registerFlag(cfg, 'Toggle', setState)
             
-            return {
-                Set = function(v, silent) setState(v, silent) end,
-                Get = function() return state end,
-                Destroy = function() unregister(cfg) EFrame:Destroy() end
-            }
+            local comp = {}
+            comp.Set = function(...)
+                local args = { ... }
+                local val = (args[1] == comp) and args[2] or args[1]
+                local sil = (args[1] == comp) and args[3] or args[2]
+                setState(val, sil)
+            end
+            comp.Get = function() return state end
+            comp.Destroy = function() unregister(cfg) EFrame:Destroy() end
+            return comp
         end
         
         function Tab:ToggleGroup(cfg)
@@ -7071,7 +7092,7 @@ function StarHubUI:CreateWindow(config)
             local Fill = new("Frame", { Size = UDim2.new(pct, 0, 1, 0), BackgroundColor3 = Theme.AccentA }, SliderBg)
             corner(Fill, UDim.new(1, 0))
             
-            local ValBox = new("TextBox", { Size = UDim2.new(0, 40, 0, 20), Position = UDim2.new(1, 10, 0.5, -10), BackgroundColor3 = Theme.ElementAlt, Text = tostring(val), TextColor3 = Theme.Text, Font = Enum.Font.BuilderSansMedium, TextSize = 11 }, SliderBg)
+            local ValBox = new("TextBox", { Size = UDim2.new(0, 44, 0, 20), Position = UDim2.new(1, 10, 0.5, -10), BackgroundColor3 = Theme.ElementAlt, Text = tostring(val), TextColor3 = Theme.Text, Font = Enum.Font.BuilderSansMedium, TextSize = 11, ClearTextOnFocus = false, Active = true }, SliderBg)
             corner(ValBox, UDim.new(0, 4))
             stroke(ValBox)
             
@@ -7109,11 +7130,16 @@ function StarHubUI:CreateWindow(config)
             
             registerFlag(cfg, 'Slider', setValue)
             
-            return {
-                Set = function(v, silent) setValue(v, silent) end,
-                Get = function() return val end,
-                Destroy = function() unregister(cfg) EFrame:Destroy() end
-            }
+            local comp = {}
+            comp.Set = function(...)
+                local args = { ... }
+                local val = (args[1] == comp) and args[2] or args[1]
+                local sil = (args[1] == comp) and args[3] or args[2]
+                setValue(val, sil)
+            end
+            comp.Get = function() return val end
+            comp.Destroy = function() unregister(cfg) EFrame:Destroy() end
+            return comp
         end
         
         function Tab:ProgressBar(cfg)
@@ -7368,8 +7394,9 @@ function StarHubUI:CreateWindow(config)
             }
         end
         
-        local function floatingList()
-            local Frame = new("Frame", { Size = UDim2.new(0, 150, 0, 150), BackgroundColor3 = Theme.Sidebar, Visible = false, ZIndex = 110, ClipsDescendants = true, Active = true }, Overlay)
+        local function floatingList(customWidth)
+            local w = customWidth or 260
+            local Frame = new("Frame", { Size = UDim2.new(0, w, 0, 150), BackgroundColor3 = Theme.Sidebar, Visible = false, ZIndex = 110, ClipsDescendants = true, Active = true }, Overlay)
             corner(Frame, UDim.new(0, 6))
             stroke(Frame)
             local Search = new("TextBox", { Size = UDim2.new(1, -12, 0, 26), Position = UDim2.new(0, 6, 0, 6), BackgroundColor3 = Theme.Element, Text = "", PlaceholderText = "Search...", TextColor3 = Theme.Text, Font = Enum.Font.BuilderSansMedium, TextSize = 12, ClearTextOnFocus = false }, Frame)
@@ -7379,9 +7406,9 @@ function StarHubUI:CreateWindow(config)
             local UIList = new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 2) }, Scroll)
             addConnection(UIList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
                 Scroll.CanvasSize = UDim2.new(0, 0, 0, UIList.AbsoluteContentSize.Y)
-                Frame.Size = UDim2.new(0, 150, 0, math.clamp(UIList.AbsoluteContentSize.Y + 50, 50, 200))
+                Frame.Size = UDim2.new(0, w, 0, math.clamp(UIList.AbsoluteContentSize.Y + 50, 50, 230))
             end))
-            return Frame, Search, Scroll
+            return Frame, Search, Scroll, w
         end
         
         function Tab:Dropdown(cfg)
@@ -7397,7 +7424,7 @@ function StarHubUI:CreateWindow(config)
             local Lbl = new("TextLabel", { Size = UDim2.new(1, -25, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = tostring(selected), TextColor3 = Theme.Text, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, Btn)
             local Arr = new("ImageLabel", { Size = UDim2.new(0, 14, 0, 14), Position = UDim2.new(1, -20, 0.5, -7), BackgroundTransparency = 1, Image = "rbxassetid://10709790948", ImageColor3 = Theme.TextDim }, Btn)
             
-            local List, Search, Scroll = floatingList()
+            local List, Search, Scroll, listW = floatingList(cfg.ListWidth or 240)
             local optionPool = {}
             
             local function setVal(v, silent)
@@ -7408,6 +7435,16 @@ function StarHubUI:CreateWindow(config)
                 closeOverlays()
             end
             
+            local function updateListSize()
+                local count = 0
+                for _, b in ipairs(optionPool) do
+                    if b.Visible then count = count + 1 end
+                end
+                local totalH = count * 26
+                Scroll.CanvasSize = UDim2.new(0, 0, 0, totalH)
+                List.Size = UDim2.new(0, math.max(listW or 240, Btn.AbsoluteSize.X), 0, math.clamp(totalH + 48, 50, 220))
+            end
+
             local function refreshOptions(newValues)
                 values = newValues or values
                 for _, b in ipairs(optionPool) do b.Visible = false end
@@ -7438,6 +7475,7 @@ function StarHubUI:CreateWindow(config)
                     mark.BackgroundTransparency = isSel and 0 or 1
                     i = i + 1
                 end
+                updateListSize()
             end
             
             refreshOptions(values)
@@ -7450,25 +7488,51 @@ function StarHubUI:CreateWindow(config)
                         b.Visible = (txt:find(q) ~= nil) and true or false
                     end
                 end
+                updateListSize()
             end))
             
             addConnection(Btn.MouseButton1Click:Connect(function()
+                if List.Visible or (os.clock() - _lastOverlayCloseTime < 0.25) then
+                    closeOverlays()
+                    List.Visible = false
+                    return
+                end
                 refreshOptions(values)
                 Search.Text = ""
+                updateListSize()
                 openOverlay(function() List.Visible = false end)
                 local abs = Btn.AbsolutePosition
-                List.Position = UDim2.new(0, abs.X, 0, abs.Y + 30)
+                local xOffset = (listW and listW > Btn.AbsoluteSize.X) and (listW - Btn.AbsoluteSize.X) or 0
+                local targetH = List.AbsoluteSize.Y
+                if targetH <= 50 then targetH = 180 end
+                local cam = workspace.CurrentCamera
+                local maxH = cam and cam.ViewportSize.Y or 800
+                local yPos = abs.Y + 30
+                if yPos + targetH > maxH - 10 then
+                    yPos = math.max(10, abs.Y - targetH - 4)
+                end
+                List.Position = UDim2.new(0, abs.X - xOffset, 0, yPos)
                 List.Visible = true
             end))
             
             registerFlag(cfg, 'Dropdown', setVal)
             
-            local comp = {
-                Set = function(v, silent) setVal(v, silent) end,
-                Get = function() return selected end,
-                SetValues = function(t) refreshOptions(t) end,
-                Destroy = function() unregister(cfg) EFrame:Destroy() List:Destroy() end
-            }
+            local comp = {}
+            comp.Set = function(...)
+                local args = {...}
+                local v = (args[1] == comp) and args[2] or args[1]
+                local silent = (args[1] == comp) and args[3] or args[2]
+                setVal(v, silent)
+            end
+            comp.Get = function() return selected end
+            comp.SetValues = function(...)
+                local args = {...}
+                local t = (args[1] == comp) and args[2] or args[1]
+                values = t or values
+                refreshOptions(values)
+                updateListSize()
+            end
+            comp.Destroy = function() unregister(cfg) EFrame:Destroy() List:Destroy() end
             comp.SetValue = comp.Set
             comp.Refresh = comp.SetValues
             return comp
@@ -7495,12 +7559,13 @@ function StarHubUI:CreateWindow(config)
             local Lbl = new("TextLabel", { Size = UDim2.new(1, -25, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = "Select...", TextColor3 = Theme.Text, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, Btn)
             local Arr = new("ImageLabel", { Size = UDim2.new(0, 14, 0, 14), Position = UDim2.new(1, -20, 0.5, -7), BackgroundTransparency = 1, Image = "rbxassetid://10709790948", ImageColor3 = Theme.TextDim }, Btn)
             
-            local List, Search, Scroll = floatingList()
+            local List, Search, Scroll, listW = floatingList(cfg.ListWidth or 280)
             local optionPool = {}
             
             local function selectedText()
                 if #selected == 0 then return "None" end
-                return table.concat(selected, ", ")
+                if #selected == 1 then return selected[1] end
+                return selected[1] .. " (+" .. (#selected - 1) .. ")"
             end
             Lbl.Text = selectedText()
             
@@ -7560,22 +7625,45 @@ function StarHubUI:CreateWindow(config)
             end))
             
             addConnection(Btn.MouseButton1Click:Connect(function()
+                if List.Visible or (os.clock() - _lastOverlayCloseTime < 0.25) then
+                    closeOverlays()
+                    List.Visible = false
+                    return
+                end
                 refreshOptions(values)
                 Search.Text = ""
                 openOverlay(function() List.Visible = false end)
                 local abs = Btn.AbsolutePosition
-                List.Position = UDim2.new(0, abs.X, 0, abs.Y + 30)
+                local xOffset = (listW and listW > Btn.AbsoluteSize.X) and (listW - Btn.AbsoluteSize.X) or 0
+                local targetH = List.AbsoluteSize.Y
+                if targetH <= 50 then targetH = 200 end
+                local cam = workspace.CurrentCamera
+                local maxH = cam and cam.ViewportSize.Y or 800
+                local yPos = abs.Y + 30
+                if yPos + targetH > maxH - 10 then
+                    yPos = math.max(10, abs.Y - targetH - 4)
+                end
+                List.Position = UDim2.new(0, abs.X - xOffset, 0, yPos)
                 List.Visible = true
             end))
             
             registerFlag(cfg, 'MultiDropdown', setVals)
             
-            local comp = {
-                Set = function(t, silent) setVals(t, silent) end,
-                Get = function() return selected end,
-                SetValues = function(t) refreshOptions(t) end,
-                Destroy = function() unregister(cfg) EFrame:Destroy() List:Destroy() end
-            }
+            local comp = {}
+            comp.Set = function(...)
+                local args = {...}
+                local t = (args[1] == comp) and args[2] or args[1]
+                local silent = (args[1] == comp) and args[3] or args[2]
+                setVals(t, silent)
+            end
+            comp.Get = function() return selected end
+            comp.SetValues = function(...)
+                local args = {...}
+                local t = (args[1] == comp) and args[2] or args[1]
+                values = t or values
+                refreshOptions(values)
+            end
+            comp.Destroy = function() unregister(cfg) EFrame:Destroy() List:Destroy() end
             comp.Refresh = comp.SetValues
             return comp
         end
