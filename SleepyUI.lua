@@ -37,6 +37,7 @@ local RunService        = game:GetService("RunService")
 local CoreGui           = game:GetService("CoreGui")
 local Players           = game:GetService("Players")
 local HttpService       = game:GetService("HttpService")
+local TextService       = game:GetService("TextService")
 
 --============================================================
 -- Theme — "Indigo Pulse"
@@ -6614,7 +6615,7 @@ function StarHubUI:CreateWindow(config)
     local Sidebar = new("Frame", { Size = UDim2.new(0, 160, 1, -40), Position = UDim2.new(0, 0, 0, 40), BackgroundColor3 = Theme.Sidebar }, MainFrame)
     local sbLine = new("Frame", { Size = UDim2.new(0, 1, 1, 0), Position = UDim2.new(1, -1, 0, 0), BackgroundColor3 = Theme.Border, ZIndex = 2 }, Sidebar)
     
-    local SearchBox = new("TextBox", { Size = UDim2.new(1, -20, 0, 28), Position = UDim2.new(0, 10, 0, 10), BackgroundColor3 = Theme.Element, Text = "", PlaceholderText = "Search...", TextColor3 = Theme.Text, PlaceholderColor3 = Theme.TextDim, Font = Enum.Font.BuilderSansMedium, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, ClearTextOnFocus = false }, Sidebar)
+    local SearchBox = new("TextBox", { Name = "FeatureSearch", Size = UDim2.new(1, -20, 0, 28), Position = UDim2.new(0, 10, 0, 10), BackgroundColor3 = Theme.Element, Text = "", PlaceholderText = "Find a feature...", TextColor3 = Theme.Text, PlaceholderColor3 = Theme.TextDim, Font = Enum.Font.BuilderSansMedium, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, ClearTextOnFocus = false }, Sidebar)
     padding(SearchBox, 28, 5, 0, 0)
     corner(SearchBox, UDim.new(0, 4))
     stroke(SearchBox)
@@ -6623,17 +6624,21 @@ function StarHubUI:CreateWindow(config)
     local TabContainer = new("ScrollingFrame", { Size = UDim2.new(1, -10, 1, -58), Position = UDim2.new(0, 5, 0, 48), BackgroundTransparency = 1, ScrollBarThickness = 0, CanvasSize = UDim2.new(0, 0, 0, 0) }, Sidebar)
     local TabUIList = new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 2) }, TabContainer)
     
-    addConnection(SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
-        local query = SearchBox.Text:lower()
-        for _, tabBtn in ipairs(TabContainer:GetChildren()) do
-            if tabBtn:IsA("TextButton") then
-                local txt = tabBtn:GetAttribute("TabName"):lower()
-                tabBtn.Visible = txt:find(query) ~= nil
-            end
-        end
-        TabContainer.CanvasSize = UDim2.new(0, 0, 0, TabUIList.AbsoluteContentSize.Y)
+    addConnection(TabUIList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+        TabContainer.CanvasSize = UDim2.fromOffset(0, TabUIList.AbsoluteContentSize.Y)
     end))
-    
+
+    local SearchResults = new("ScrollingFrame", {
+        Name = "SearchResults", Size = TabContainer.Size, Position = TabContainer.Position,
+        BackgroundTransparency = 1, ScrollBarThickness = 2, ScrollBarImageColor3 = Theme.Border,
+        CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, Visible = false,
+    }, Sidebar)
+    new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 4) }, SearchResults)
+    local NoResults = new("TextLabel", {
+        Size = UDim2.new(1, -6, 0, 32), BackgroundTransparency = 1, Text = "No matching features",
+        TextColor3 = Theme.TextDim, Font = Enum.Font.BuilderSansMedium, TextSize = 11, Visible = false,
+    }, SearchResults)
+
     local ContentArea = new("Frame", { Size = UDim2.new(1, -160, 1, -40), Position = UDim2.new(0, 160, 0, 40), BackgroundTransparency = 1 }, MainFrame)
     local PagesFolder = new("Folder", { Name = "Pages" }, ContentArea)
     local PageTitle = new("TextLabel", { Size = UDim2.new(1, -30, 0, 30), Position = UDim2.new(0, 15, 0, 10), BackgroundTransparency = 1, Text = "Tab Name", TextColor3 = Theme.Text, TextSize = 18, Font = Enum.Font.BuilderSansBold, TextXAlignment = Enum.TextXAlignment.Left }, ContentArea)
@@ -6646,6 +6651,154 @@ function StarHubUI:CreateWindow(config)
         PageTitle.Text = titleText
     end
     
+    local searchEntries, resultRows = {}, {}
+    local entryCount, focusVersion = 0, 0
+    local searchRefreshQueued, clearHighlight
+
+    local function openSearchResult(entry)
+        local target = entry and entry.target
+        if not target or not target.Parent or _destroyed then return end
+        if clearHighlight then clearHighlight() end
+        focusVersion = focusVersion + 1
+        local version = focusVersion
+        SearchBox.Text = ""
+        SearchBox:ReleaseFocus()
+        closeOverlays()
+        entry.selectTab()
+        local page = entry.page
+        if not page then return end
+        if entry.section and entry.section.Open then entry.section.Open() end
+
+        task.spawn(function()
+            RunService.Heartbeat:Wait()
+            RunService.Heartbeat:Wait()
+            if _destroyed or version ~= focusVersion or not page.Visible or not target:IsDescendantOf(page) then return end
+            local offset = target.AbsolutePosition.Y - page.AbsolutePosition.Y + page.CanvasPosition.Y
+            local limit = math.max(0, page.AbsoluteCanvasSize.Y - page.AbsoluteWindowSize.Y)
+            page.CanvasPosition = Vector2.new(page.CanvasPosition.X, math.clamp(offset - 8, 0, limit))
+
+            local outline = target:FindFirstChildOfClass("UIStroke")
+            local originalColor, originalThickness
+            if outline then
+                originalColor, originalThickness = outline.Color, outline.Thickness
+            else
+                outline = stroke(target, Theme.AccentA, 2)
+            end
+            outline.Color, outline.Thickness = Theme.AccentA, 2
+            local function restore()
+                if clearHighlight ~= restore then return end
+                clearHighlight = nil
+                if not outline.Parent then return end
+                if originalColor then
+                    outline.Color, outline.Thickness = originalColor, originalThickness
+                else
+                    outline:Destroy()
+                end
+            end
+            clearHighlight = restore
+            task.delay(1.6, restore)
+        end)
+    end
+
+    local function newResultRow(index)
+        local button = new("TextButton", {
+            Size = UDim2.new(1, -6, 0, 42), BackgroundColor3 = Theme.Element,
+            Text = "", LayoutOrder = index,
+        }, SearchResults)
+        corner(button, UDim.new(0, 4))
+        local title = new("TextLabel", {
+            Size = UDim2.new(1, -16, 0, 16), Position = UDim2.fromOffset(8, 5),
+            BackgroundTransparency = 1, TextColor3 = Theme.Text, TextSize = 12,
+            Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left,
+            TextTruncate = Enum.TextTruncate.AtEnd,
+        }, button)
+        local context = new("TextLabel", {
+            Size = UDim2.new(1, -16, 0, 14), Position = UDim2.fromOffset(8, 23),
+            BackgroundTransparency = 1, TextColor3 = Theme.TextDim, TextSize = 10,
+            Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left,
+            TextTruncate = Enum.TextTruncate.AtEnd,
+        }, button)
+        local row = { button = button, title = title, context = context }
+        addConnection(button.Activated:Connect(function() openSearchResult(row.entry) end))
+        resultRows[index] = row
+        return row
+    end
+
+    local function refreshSearch()
+        local query = SearchBox.Text:lower():match("^%s*(.-)%s*$"):gsub("%s+", " ")
+        local searching = query ~= ""
+        TabContainer.Visible = not searching
+        SearchResults.Visible = searching
+        if not searching then return end
+
+        local words, matches = {}, {}
+        for word in query:gmatch("%S+") do words[#words + 1] = word end
+        for target, entry in pairs(searchEntries) do
+            local match = target.Parent ~= nil
+            for _, word in ipairs(words) do
+                if not entry.keywords:find(word, 1, true) then match = false; break end
+            end
+            if match then
+                local start = entry.titleKey:find(query, 1, true)
+                if entry.titleKey == query then
+                    entry.rank = 0
+                elseif start then
+                    entry.rank = start == 1 and 1 or 2
+                else
+                    entry.rank = 3
+                end
+                matches[#matches + 1] = entry
+            end
+        end
+        table.sort(matches, function(a, b)
+            if a.rank ~= b.rank then return a.rank < b.rank end
+            if a.kind ~= b.kind then return a.kind < b.kind end
+            return a.order < b.order
+        end)
+
+        NoResults.Visible = #matches == 0
+        for index, entry in ipairs(matches) do
+            local row = resultRows[index] or newResultRow(index)
+            row.entry, row.title.Text, row.context.Text = entry, entry.title, entry.context
+            row.button.Visible = true
+        end
+        for index = #matches + 1, #resultRows do
+            local row = resultRows[index]
+            row.entry, row.button.Visible = nil, false
+        end
+    end
+
+    local function queueSearchRefresh()
+        if _destroyed or searchRefreshQueued or not SearchResults.Visible then return end
+        searchRefreshQueued = true
+        task.defer(function()
+            searchRefreshQueued = false
+            if not _destroyed then refreshSearch() end
+        end)
+    end
+
+    local function indexSearchEntry(entry)
+        if type(entry.title) ~= "string" or entry.title == "" then return end
+        local target = entry.target
+        entryCount = entryCount + 1
+        entry.order, entry.titleKey = entryCount, entry.title:lower()
+        entry.keywords = (entry.title .. " " .. entry.context .. " " .. tostring(entry.description or "")):lower()
+        searchEntries[target] = entry
+        target.Destroying:Connect(function()
+            searchEntries[target] = nil
+            queueSearchRefresh()
+        end)
+        queueSearchRefresh()
+    end
+
+    addConnection(SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
+        SearchResults.CanvasPosition = Vector2.zero
+        refreshSearch()
+    end))
+    addConnection(SearchBox.FocusLost:Connect(function(enterPressed)
+        if enterPressed and SearchResults.Visible and resultRows[1] then openSearchResult(resultRows[1].entry) end
+    end))
+
     -- Tooltip
     local Tooltip = new("Frame", { Size = UDim2.new(0, 0, 0, 24), BackgroundColor3 = Theme.Sidebar, ZIndex = 150, Visible = false, AutomaticSize = Enum.AutomaticSize.X }, ScreenGui)
     corner(Tooltip, UDim.new(0, 4))
@@ -6854,25 +7007,31 @@ function StarHubUI:CreateWindow(config)
         
         addConnection(TabBtn.MouseEnter:Connect(function() if activeTab ~= Tab then tw(tbBg, TweenInfo.new(0.2), { BackgroundTransparency = 0.5 }) end end))
         addConnection(TabBtn.MouseLeave:Connect(function() if activeTab ~= Tab then tw(tbBg, TweenInfo.new(0.2), { BackgroundTransparency = 1 }) end end))
-        addConnection(TabBtn.MouseButton1Click:Connect(function()
+        local function selectTab()
             if activeTab == Tab then return end
             if activeTab and activeTab.Deselect then activeTab.Deselect() end
             activeTab = Tab
             setActive(TabBtn, true)
             showPage(Page, title)
             closeOverlays()
-        end))
-        
+        end
+        addConnection(TabBtn.MouseButton1Click:Connect(selectTab))
         Tab.Deselect = function() setActive(TabBtn, false) end
-        
-        addConnection(TabContainer.ChildAdded:Connect(function() TabContainer.CanvasSize = UDim2.new(0, 0, 0, TabUIList.AbsoluteContentSize.Y) end))
+        indexSearchEntry({ target = TabBtn, title = title, context = "Tab", kind = 2, selectTab = selectTab })
+
+        local function indexFeature(cfg, target)
+            local section = cfg.Section
+            local context = section and section.Title and (title .. " / " .. section.Title) or title
+            indexSearchEntry({
+                target = target, title = cfg.Title, context = context, description = cfg.Desc or cfg.Description,
+                kind = 0, page = Page, section = section, selectTab = selectTab,
+            })
+        end
         
         -- Note: Do not auto-select the config tab if it's deferred
         if not _firstUserTab and not tabConfig.IsConfigTab then
             _firstUserTab = Tab
-            activeTab = Tab
-            setActive(TabBtn, true)
-            showPage(Page, title)
+            selectTab()
         end
         
         function Tab:Section(secConfig)
@@ -6892,13 +7051,26 @@ function StarHubUI:CreateWindow(config)
             local CList = new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) }, Content)
             new("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 8), PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, Content)
             
-            addConnection(Top.MouseButton1Click:Connect(function()
-                open = not open
+            local function setOpen(value)
+                if open == value then return end
+                open = value
                 tw(Arr, TweenInfo.new(0.2), { Rotation = open and 180 or 0 })
                 Content.Visible = open
-            end))
-            
-            return { ContentFrame = Content, Clear = function() for _, c in ipairs(Content:GetChildren()) do if not c:IsA("UIListLayout") and not c:IsA("UIPadding") then c:Destroy() end end end }
+            end
+            addConnection(Top.MouseButton1Click:Connect(function() setOpen(not open) end))
+
+            local section = {
+                Title = secTitle,
+                ContentFrame = Content,
+                Open = function() setOpen(true) end,
+                Clear = function()
+                    for _, child in ipairs(Content:GetChildren()) do
+                        if not child:IsA("UIListLayout") and not child:IsA("UIPadding") then child:Destroy() end
+                    end
+                end,
+            }
+            indexSearchEntry({ target = SecHolder, title = secTitle, context = title, kind = 1, page = Page, selectTab = selectTab })
+            return section
         end
         
         function Tab:Divider(cfg)
@@ -6911,8 +7083,15 @@ function StarHubUI:CreateWindow(config)
         function Tab:Label(cfg)
             local text = type(cfg) == "string" and cfg or (cfg.Text or "Label")
             local targetParent = (type(cfg) == "table" and cfg.Section and cfg.Section.ContentFrame) or Page
-            local Holder = new("Frame", { Size = UDim2.new(1, 0, 0, 24), BackgroundTransparency = 1 }, targetParent)
-            local Lbl = new("TextLabel", { Size = UDim2.new(1, -10, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = text, TextColor3 = Theme.TextDim, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true }, Holder)
+            local Holder = new("Frame", { Size = UDim2.new(1, 0, 0, 24), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1 }, targetParent)
+            padding(Holder, 10, 10, 4, 4)
+            local Lbl = new("TextLabel", {
+                Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+                BackgroundTransparency = 1, Text = text, TextColor3 = Theme.TextDim,
+                TextSize = 12, Font = Enum.Font.BuilderSansMedium,
+                TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+                TextWrapped = true,
+            }, Holder)
             
             local comp = {
                 Set = function(self, t)
@@ -6929,18 +7108,60 @@ function StarHubUI:CreateWindow(config)
         end
         Tab.Paragraph = Tab.Label
         
-        local function elementFrame(cfg)
+        local function elementFrame(cfg, controlWidth)
             local targetParent = (cfg.Section and cfg.Section.ContentFrame) or Page
             local f = new("Frame", { Size = UDim2.new(1, 0, 0, 36), BackgroundColor3 = Theme.Element }, targetParent)
             corner(f, UDim.new(0, 6))
             stroke(f)
-            local title = new("TextLabel", { Size = UDim2.new(1, -220, 0, 16), Position = UDim2.new(0, 10, 0, 10), BackgroundTransparency = 1, Text = cfg.Title or "Element", TextColor3 = Theme.Text, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left }, f)
-            if cfg.Desc or cfg.Description then
-                title.Position = UDim2.new(0, 10, 0, 5)
-                new("TextLabel", { Size = UDim2.new(1, -220, 0, 14), Position = UDim2.new(0, 10, 0, 20), BackgroundTransparency = 1, Text = cfg.Desc or cfg.Description, TextColor3 = Theme.TextDim, TextSize = 11, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left }, f)
+            local control = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0) }, f)
+            local title = new("TextLabel", {
+                BackgroundTransparency = 1, Text = cfg.Title or "Element", TextColor3 = Theme.Text,
+                TextSize = 12, Font = Enum.Font.BuilderSansMedium,
+                TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+            }, f)
+            local description = cfg.Desc or cfg.Description
+            local desc
+            if description and description ~= "" then
+                desc = new("TextLabel", {
+                    BackgroundTransparency = 1, Text = description, TextColor3 = Theme.TextDim,
+                    TextSize = 11, Font = Enum.Font.BuilderSansMedium,
+                    TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+                    TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd,
+                }, f)
             end
+
+            local lastWidth
+            local function layout()
+                local width = f.AbsoluteSize.X
+                if width <= 0 or width == lastWidth then return end
+                lastWidth = width
+                local innerWidth = math.max(1, width - 20)
+                local controlSize = math.min(controlWidth, innerWidth)
+                local inlineWidth = innerWidth - controlSize - 10
+                local stacked = inlineWidth < 108
+                local textWidth = stacked and innerWidth or inlineWidth
+                local textHeight = 16
+                if desc then
+                    local bounds = TextService:GetTextSize(description, desc.TextSize, desc.Font, Vector2.new(textWidth, 10000))
+                    local descHeight = bounds.Y > 14 and 28 or 14
+                    desc.Size = UDim2.fromOffset(textWidth, descHeight)
+                    textHeight = textHeight + 2 + descHeight
+                end
+
+                local rowHeight = stacked and textHeight + 44 or math.max(36, textHeight + 4)
+                local top = stacked and 6 or math.floor((rowHeight - textHeight) / 2)
+                title.Size = UDim2.fromOffset(textWidth, 16)
+                title.Position = UDim2.fromOffset(10, top)
+                if desc then desc.Position = UDim2.fromOffset(10, top + 18) end
+                control.Size = UDim2.fromOffset(controlSize, 36)
+                control.Position = UDim2.new(1, -10, 0, stacked and textHeight + 8 or (rowHeight - 36) / 2)
+                f.Size = UDim2.new(1, 0, 0, rowHeight)
+            end
+            f:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+            layout()
             attachTooltip(f, cfg.Tooltip)
-            return f
+            indexFeature(cfg, f)
+            return f, control
         end
         
         local function unregister(cfg)
@@ -6968,17 +7189,17 @@ function StarHubUI:CreateWindow(config)
         
         function Tab:Button(cfg)
             cfg = cfg or {}
-            local EFrame = elementFrame(cfg)
-            local Btn = new("TextButton", { Size = UDim2.new(0, 150, 0, 30), Position = UDim2.new(1, -164, 0.5, -15), BackgroundColor3 = Theme.ElementAlt, Text = cfg.ButtonText or "Execute", TextColor3 = Theme.Text, Font = Enum.Font.BuilderSansMedium, TextSize = 12 }, EFrame)
+            local EFrame, Control = elementFrame(cfg, 150)
+            local Btn = new("TextButton", { Size = UDim2.new(1, 0, 0, 30), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Theme.ElementAlt, Text = cfg.ButtonText or "Execute", TextColor3 = Theme.Text, Font = Enum.Font.BuilderSansMedium, TextSize = 12, TextTruncate = Enum.TextTruncate.AtEnd }, Control)
             corner(Btn, UDim.new(0, 4))
             stroke(Btn)
             addConnection(Btn.MouseEnter:Connect(function() tw(Btn, TweenInfo.new(0.2), { BackgroundColor3 = Theme.Hover }) end))
             addConnection(Btn.MouseLeave:Connect(function() tw(Btn, TweenInfo.new(0.2), { BackgroundColor3 = Theme.ElementAlt }) end))
             
             local function fire()
-                tw(Btn, TweenInfo.new(0.1), { Size = UDim2.new(0, 134, 0, 28), Position = UDim2.new(1, -151, 0.5, -14) })
+                tw(Btn, TweenInfo.new(0.1), { Size = UDim2.new(0.9, 0, 0, 28) })
                 task.delay(0.1, function()
-                    tw(Btn, TweenInfo.new(0.1), { Size = UDim2.new(0, 150, 0, 30), Position = UDim2.new(1, -164, 0.5, -15) })
+                    tw(Btn, TweenInfo.new(0.1), { Size = UDim2.new(1, 0, 0, 30) })
                 end)
                 if cfg.Callback then safeCall(cfg.Callback) end
             end
@@ -6993,12 +7214,12 @@ function StarHubUI:CreateWindow(config)
         
         function Tab:Toggle(cfg)
             cfg = cfg or {}
-            local EFrame = elementFrame(cfg)
+            local EFrame, Control = elementFrame(cfg, 40)
             local state = cfg.Default or false
             if cfg.Flag and FlagStore[cfg.Flag] ~= nil then state = FlagStore[cfg.Flag] end
             
             local ToggleBtn = new("TextButton", { Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = "", ZIndex = 2 }, EFrame)
-            local Bg = new("Frame", { Size = UDim2.new(0, 40, 0, 20), Position = UDim2.new(1, -50, 0.5, -10), BackgroundColor3 = state and Theme.AccentA or Theme.ElementAlt }, EFrame)
+            local Bg = new("Frame", { Size = UDim2.new(1, 0, 0, 20), Position = UDim2.new(0, 0, 0.5, -10), BackgroundColor3 = state and Theme.AccentA or Theme.ElementAlt }, Control)
             corner(Bg, UDim.new(1, 0))
             stroke(Bg)
             local Dot = new("Frame", { Size = UDim2.new(0, 14, 0, 14), Position = state and UDim2.new(1, -17, 0.5, -7) or UDim2.new(0, 3, 0.5, -7), BackgroundColor3 = Theme.Text }, Bg)
@@ -7035,6 +7256,7 @@ function StarHubUI:CreateWindow(config)
             
             local Holder = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1 }, (cfg.Section and cfg.Section.ContentFrame) or Page)
             new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 2) }, Holder)
+            indexFeature(cfg, Holder)
             
             local buttons = {}
             local function refresh()
@@ -7079,12 +7301,12 @@ function StarHubUI:CreateWindow(config)
             local min = cfg.Min or 0
             local max = cfg.Max or 100
             if min > max then min, max = max, min end
-            local EFrame = elementFrame(cfg)
+            local EFrame, Control = elementFrame(cfg, 204)
             local val = cfg.Default or min
             if cfg.Flag and FlagStore[cfg.Flag] ~= nil then val = FlagStore[cfg.Flag] end
             val = math.clamp(val, min, max)
             
-            local SliderBg = new("Frame", { Size = UDim2.new(0, 150, 0, 6), Position = UDim2.new(1, -214, 0.5, -3), BackgroundColor3 = Theme.ElementAlt }, EFrame)
+            local SliderBg = new("Frame", { Size = UDim2.new(1, -54, 0, 6), Position = UDim2.new(0, 0, 0.5, -3), BackgroundColor3 = Theme.ElementAlt }, Control)
             corner(SliderBg, UDim.new(1, 0))
             stroke(SliderBg)
             
@@ -7144,8 +7366,8 @@ function StarHubUI:CreateWindow(config)
         
         function Tab:ProgressBar(cfg)
             cfg = cfg or {}
-            local EFrame = elementFrame(cfg)
-            local bg = new("Frame", { Size = UDim2.new(0, 150, 0, 10), Position = UDim2.new(1, -164, 0.5, -5), BackgroundColor3 = Theme.ElementAlt }, EFrame)
+            local EFrame, Control = elementFrame(cfg, 150)
+            local bg = new("Frame", { Size = UDim2.new(1, 0, 0, 10), Position = UDim2.new(0, 0, 0.5, -5), BackgroundColor3 = Theme.ElementAlt }, Control)
             corner(bg, UDim.new(1, 0))
             stroke(bg)
             local fill = new("Frame", { Size = UDim2.new(0, 0, 1, 0), BackgroundColor3 = Theme.AccentA }, bg)
@@ -7175,11 +7397,11 @@ function StarHubUI:CreateWindow(config)
         
         function Tab:TextBox(cfg)
             cfg = cfg or {}
-            local EFrame = elementFrame(cfg)
+            local EFrame, Control = elementFrame(cfg, 150)
             local val = cfg.Default or ""
             if cfg.Flag and FlagStore[cfg.Flag] ~= nil then val = FlagStore[cfg.Flag] end
             
-            local Box = new("TextBox", { Size = UDim2.new(0, 150, 0, 26), Position = UDim2.new(1, -164, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = val, PlaceholderText = cfg.Placeholder or "Enter text...", TextColor3 = Theme.Text, PlaceholderColor3 = Theme.TextDim, Font = Enum.Font.BuilderSansMedium, TextSize = 12, ClearTextOnFocus = false, ClipsDescendants = true }, EFrame)
+            local Box = new("TextBox", { Size = UDim2.new(1, 0, 0, 26), Position = UDim2.new(0, 0, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = val, PlaceholderText = cfg.Placeholder or "Enter text...", TextColor3 = Theme.Text, PlaceholderColor3 = Theme.TextDim, Font = Enum.Font.BuilderSansMedium, TextSize = 12, ClearTextOnFocus = false, ClipsDescendants = true }, Control)
             corner(Box, UDim.new(0, 4))
             stroke(Box)
             
@@ -7209,12 +7431,12 @@ function StarHubUI:CreateWindow(config)
             local min = cfg.Min or 0
             local max = cfg.Max or 100
             if min > max then min, max = max, min end
-            local EFrame = elementFrame(cfg)
+            local EFrame, Control = elementFrame(cfg, 150)
             local val = cfg.Default or min
             if cfg.Flag and FlagStore[cfg.Flag] ~= nil then val = FlagStore[cfg.Flag] end
             val = math.clamp(val, min, max)
             
-            local Box = new("TextBox", { Size = UDim2.new(0, 150, 0, 26), Position = UDim2.new(1, -164, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = tostring(val), PlaceholderText = "Number...", TextColor3 = Theme.Text, Font = Enum.Font.BuilderSansMedium, TextSize = 12 }, EFrame)
+            local Box = new("TextBox", { Size = UDim2.new(1, 0, 0, 26), Position = UDim2.new(0, 0, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = tostring(val), PlaceholderText = "Number...", TextColor3 = Theme.Text, Font = Enum.Font.BuilderSansMedium, TextSize = 12, ClipsDescendants = true }, Control)
             corner(Box, UDim.new(0, 4))
             stroke(Box)
             
@@ -7238,7 +7460,7 @@ function StarHubUI:CreateWindow(config)
         
         function Tab:Keybind(cfg)
             cfg = cfg or {}
-            local EFrame = elementFrame(cfg)
+            local EFrame, Control = elementFrame(cfg, 150)
             local current = cfg.Default or Enum.KeyCode.E
             if cfg.Flag and FlagStore[cfg.Flag] ~= nil then
                 local ok, kc = pcall(function() return Enum.KeyCode[FlagStore[cfg.Flag]] end)
@@ -7246,7 +7468,7 @@ function StarHubUI:CreateWindow(config)
             end
             
             local listening = false
-            local KeyBtn = new("TextButton", { Size = UDim2.new(0, 150, 0, 26), Position = UDim2.new(1, -164, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = current.Name, TextColor3 = Theme.TextDim, Font = Enum.Font.BuilderSansMedium, TextSize = 12 }, EFrame)
+            local KeyBtn = new("TextButton", { Size = UDim2.new(1, 0, 0, 26), Position = UDim2.new(0, 0, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = current.Name, TextColor3 = Theme.TextDim, Font = Enum.Font.BuilderSansMedium, TextSize = 12, TextTruncate = Enum.TextTruncate.AtEnd }, Control)
             corner(KeyBtn, UDim.new(0, 4))
             stroke(KeyBtn)
             
@@ -7281,7 +7503,7 @@ function StarHubUI:CreateWindow(config)
         
         function Tab:ColorPicker(cfg)
             cfg = cfg or {}
-            local EFrame = elementFrame(cfg)
+            local EFrame, Control = elementFrame(cfg, 40)
             local color = cfg.Default or Color3.fromRGB(255, 255, 255)
             if cfg.Flag and FlagStore[cfg.Flag] ~= nil then
                 local st = FlagStore[cfg.Flag]
@@ -7291,7 +7513,7 @@ function StarHubUI:CreateWindow(config)
             
             local r, g, b = math.floor(color.R*255), math.floor(color.G*255), math.floor(color.B*255)
             
-            local Swatch = new("TextButton", { Size = UDim2.new(0, 40, 0, 20), Position = UDim2.new(1, -50, 0.5, -10), BackgroundColor3 = color, Text = "" }, EFrame)
+            local Swatch = new("TextButton", { Size = UDim2.new(1, 0, 0, 20), Position = UDim2.new(0, 0, 0.5, -10), BackgroundColor3 = color, Text = "" }, Control)
             corner(Swatch, UDim.new(0, 4))
             stroke(Swatch)
             
@@ -7413,12 +7635,12 @@ function StarHubUI:CreateWindow(config)
         
         function Tab:Dropdown(cfg)
             cfg = cfg or {}
-            local EFrame = elementFrame(cfg)
+            local EFrame, Control = elementFrame(cfg, 150)
             local values = cfg.Values or {}
             local selected = cfg.Default or ""
             if cfg.Flag and FlagStore[cfg.Flag] ~= nil then selected = FlagStore[cfg.Flag] end
             
-            local Btn = new("TextButton", { Size = UDim2.new(0, 150, 0, 26), Position = UDim2.new(1, -164, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = "", AutoButtonColor = false }, EFrame)
+            local Btn = new("TextButton", { Size = UDim2.new(1, 0, 0, 26), Position = UDim2.new(0, 0, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = "", AutoButtonColor = false }, Control)
             corner(Btn, UDim.new(0, 4))
             stroke(Btn)
             local Lbl = new("TextLabel", { Size = UDim2.new(1, -25, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = tostring(selected), TextColor3 = Theme.Text, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, Btn)
@@ -7540,7 +7762,7 @@ function StarHubUI:CreateWindow(config)
         
         function Tab:MultiDropdown(cfg)
             cfg = cfg or {}
-            local EFrame = elementFrame(cfg)
+            local EFrame, Control = elementFrame(cfg, 150)
             local values = cfg.Values or {}
             local selected = cfg.Default or {}
             if type(selected) ~= "table" then selected = {} end
@@ -7553,7 +7775,7 @@ function StarHubUI:CreateWindow(config)
                 end
             end
             
-            local Btn = new("TextButton", { Size = UDim2.new(0, 150, 0, 26), Position = UDim2.new(1, -164, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = "", AutoButtonColor = false }, EFrame)
+            local Btn = new("TextButton", { Size = UDim2.new(1, 0, 0, 26), Position = UDim2.new(0, 0, 0.5, -13), BackgroundColor3 = Theme.ElementAlt, Text = "", AutoButtonColor = false }, Control)
             corner(Btn, UDim.new(0, 4))
             stroke(Btn)
             local Lbl = new("TextLabel", { Size = UDim2.new(1, -25, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = "Select...", TextColor3 = Theme.Text, TextSize = 12, Font = Enum.Font.BuilderSansMedium, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, Btn)
