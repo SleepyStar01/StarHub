@@ -7703,11 +7703,9 @@ function StarHubUI:CreateWindow(config)
                     local autoPath = gamePath .. "/AutoLoad.txt"
                     if val then
                         if writefile then writefile(autoPath, configName) end
-                        Window:SaveConfig(configName)
                     else
                         if isfile and isfile(autoPath) and delfile then delfile(autoPath)
                         elseif writefile then writefile(autoPath, "") end
-                        Window:SaveConfig(configName)
                     end
                 end
             })
