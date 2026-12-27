@@ -1,68 +1,73 @@
-local bFOF8X=(function()
+local sbVdrTSphR=(function()
 local pool={
-"\057\005\005\001\034\020\003\007\024\018\020",
-"\033\029\016\008\020\003\002",
-"\037\006\020\020\031\034\020\003\007\024\018\020",
-"\036\002\020\003\056\031\001\004\005\034\020\003\007\024\018\020",
-"\023\004\031\018\005\024\030\031",
-"\005\016\019\029\020",
-"\054\016\022\016\029\081\028\020\031\022\025\004\019\004\031\022\024\081\002\020\003\007\020\003\081\016\004\005\020\031\005\024\026\016\002\024\095",
-"\054\016\022\016\029\081\028\020\031\022\025\004\019\004\031\022\024\081\002\020\003\007\020\003\081\016\004\005\020\031\005\024\026\016\002\024\081\089\057\005\005\001\034\020\003\007\024\018\020\088\095",
-"\002\005\003\024\031\022",
+"\141\177\177\181\150\160\183\179\172\166\160",
+"\149\169\164\188\160\183\182",
+"\145\178\160\160\171\150\160\183\179\172\166\160",
+"\144\182\160\183\140\171\181\176\177\150\160\183\179\172\166\160",
+"\151\167\189\132\171\164\169\188\177\172\166\182\150\160\183\179\172\166\160",
+"\150\177\164\183\141\176\167",
+"\150\177\164\183\141\176\167\234\182\164\179\160\161\154\174\160\188\235\177\189\177",
+"\163\176\171\166\177\172\170\171",
+"\182\177\183\172\171\162",
 "",
-"\050\030\031\023\024\022\081\025\016\003\004\002\081\019\020\003\004\001\016\081\005\016\019\029\020",
-"\019\016\002\020\036\003\029\081\006\016\027\024\019\081\021\024\024\002\024",
-"\001\003\030\021\004\018\005\081\002\029\004\022\081\006\016\027\024\019\081\021\024\024\002\024",
-"\094\090\085",
-"\034\005\016\003\057\004\019",
-"\048\004\005\025\020\031\005\024\018\016\005\030\003",
-"\037\024\021\016\026\081\021\016\001\016\005\081\005\020\003\025\004\019\004\031\022\081\026\020\081\002\020\003\007\020\003\095\081\033\020\003\024\026\002\016\081\026\030\031\020\026\002\024\081\024\031\005\020\003\031\020\005\081\048\031\021\016\095",
-"\058\020\008\081\005\024\021\016\026\081\007\016\029\024\021\093\081\026\020\021\016\029\004\006\016\003\002\016\093\081\021\024\018\016\019\004\005\093\081\016\005\016\004\081\001\003\030\021\004\026\081\005\024\021\016\026\081\016\026\005\024\023\095",
-"\051\016\005\016\002\081\002\020\002\024\081\016\026\005\024\023\081\004\031\005\004\026\081\026\020\008\081\024\031\024\081\002\004\021\016\025\081\001\020\031\004\025\095\081\037\004\005\004\001\081\002\020\002\024\081\029\016\024\031\081\016\005\016\004\081\005\004\031\022\022\004\095",
-"\003\020\005\003\008\092\016\023\005\020\003",
-"\035\020\005\003\008\092\048\023\005\020\003",
-"\037\020\003\029\016\029\004\081\019\016\031\008\016\026\081\001\020\003\018\030\019\016\016\031\095\081\050\030\019\016\081\029\016\022\024\081\021\016\029\016\028\081\084\021\081\021\020\005\024\026\095",
-"\061\016\008\016\031\016\031\081\016\004\005\020\031\005\024\026\016\002\024\081\018\029\024\020\031\005\081\019\020\029\004\028\081\016\026\005\024\023\081\016\005\016\004\081\020\031\021\001\030\024\031\005\081\005\024\021\016\026\081\021\024\005\020\028\004\026\016\031\095",
-"\055\030\003\028\016\005\081\001\020\003\028\024\031\005\016\016\031\081\005\024\021\016\026\081\007\016\029\024\021\095",
-"\034\020\003\007\020\003\081\016\004\005\020\031\005\024\026\016\002\024\081\002\020\021\016\031\022\081\028\020\031\022\016\029\016\028\024\081\022\016\031\022\022\004\016\031\095\081\050\030\019\016\081\029\016\022\024\081\031\016\031\005\024\095",
-"\048\004\005\020\031\005\024\026\016\002\024\081\022\016\022\016\029\081\089",
-"\088\095",
-"\048\004\005\020\031\005\024\026\016\002\024\081\022\016\022\016\029\081\089\057\037\037\033\081",
-"\048\004\005\025\020\031\005\024\018\016\005\030\003\081\002\004\021\016\025\081\021\024\025\020\031\005\024\026\016\031\095",
-"\057\016\003\016\001\081\005\004\031\022\022\004\081\084\021\081\021\020\005\024\026\081\002\020\019\020\029\004\028\081\028\020\031\018\030\019\016\081\029\016\022\024\095",
-"\047\084\002\090",
-"\084\002\090\085",
-"\060\016\002\004\026\026\016\031\081\029\024\018\020\031\002\020\081\026\020\008\081\005\020\003\029\020\019\024\025\081\021\016\025\004\029\004\095",
-"\094\016\001\024\094\018\029\024\020\031\005\094\007\064\094\002\020\002\002\024\030\031\002",
-"\033\062\034\037",
-"\050\030\031\005\020\031\005\092\037\008\001\020",
-"\016\001\001\029\024\018\016\005\024\030\031\094\027\002\030\031",
-"\037\024\021\016\026\081\016\021\016\081\002\020\002\024\081\016\026\005\024\023\095",
-"\094\016\001\024\094\018\029\024\020\031\005\094\007\064\094\002\020\002\002\024\030\031\002\094\018\025\020\018\026",
-"\094\016\001\024\094\018\029\024\020\031\005\094\007\064\094\002\020\002\002\024\030\031\002\094\029\030\022\030\004\005",
-"\054\016\022\016\029\081\029\030\022\030\004\005\081\021\016\003\024\081\002\020\003\007\020\003\095",
-"\034\020\002\024\081\019\020\003\016\026\025\024\003\095",
-"\050\030\003\020\054\004\024",
-"\033\029\016\008\020\003\054\004\024",
-"\037\024\021\016\026\081\021\016\001\016\005\081\028\020\031\020\028\004\026\016\031\081\001\016\003\020\031\005\081\036\056\095",
-"\034\018\003\020\020\031\054\004\024",
-"\034\005\016\003\057\004\019\048\004\005\025\020\031\005\024\018\016\005\030\003",
-"\055\003\016\028\020",
-"\060\016\024\031\055\003\016\028\020",
-"\036\056\050\030\003\031\020\003",
-"\036\056\034\005\003\030\026\020",
-"\037\020\009\005\061\016\019\020\029",
-"\081\147\241\211\081",
-"\037\020\009\005\051\004\005\005\030\031",
-"\041",
-"\061\024\018\020\031\002\020\081\058\020\008",
-"\037\020\009\005\051\030\009",
-"\002\025\026\046\095\095\095",
-"\060\016\002\004\026\026\016\031\081\026\020\008\081\004\031\005\004\026\081\028\020\029\016\031\027\004\005\026\016\031\095",
-"\039\020\003\024\023\008\081\058\020\008",
-"\060\020\028\007\020\003\024\023\024\026\016\002\024\095\095\095",
-"\060\020\031\022\025\004\019\004\031\022\024\081\002\020\003\007\020\003\081\016\004\005\020\031\005\024\026\016\002\024\095\095\095",
-"\048\004\005\020\031\005\024\026\016\002\024\081\019\020\003\025\016\002\024\029\080\081\060\020\028\004\016\005\081\002\018\003\024\001\005\095\095\095",
+"\177\164\167\169\160",
+"\176\171\174\171\170\178\171\232\173\178\172\161",
+"\155\224\182\238",
+"\224\182\238\225",
+"\130\164\162\164\169\229\168\160\171\162\173\176\167\176\171\162\172\229\182\160\183\179\160\183\229\164\176\177\160\171\177\172\174\164\182\172\235",
+"\130\164\162\164\169\229\168\160\171\162\173\176\167\176\171\162\172\229\182\160\183\179\160\183\229\164\176\177\160\171\177\172\174\164\182\172\229\237\141\177\177\181\150\160\183\179\172\166\160\236\235",
+"\134\170\171\163\172\162\229\173\164\183\176\182\229\167\160\183\176\181\164\229\177\164\167\169\160",
+"\167\164\182\160\144\183\169\229\178\164\175\172\167\229\161\172\172\182\172",
+"\181\183\170\161\176\166\177\229\182\169\176\162\229\178\164\175\172\167\229\161\172\172\182\172",
+"\234\238\225",
+"\132\176\177\173\160\171\177\172\166\164\177\170\183",
+"\145\172\161\164\174\229\161\164\181\164\177\229\177\160\183\173\176\167\176\171\162\229\174\160\229\182\160\183\179\160\183\235\229\149\160\183\172\174\182\164\229\174\170\171\160\174\182\172\229\172\171\177\160\183\171\160\177\229\132\171\161\164\235",
+"\142\160\188\229\177\172\161\164\174\229\179\164\169\172\161\233\229\174\160\161\164\169\176\178\164\183\182\164\233\229\161\172\166\164\167\176\177\233\229\164\177\164\176\229\181\183\170\161\176\174\229\177\172\161\164\174\229\164\174\177\172\163\235",
+"\173\178\172\161\154\169\172\168\172\177\154\183\160\164\166\173\160\161",
+"\135\164\177\164\182\229\181\160\183\164\171\162\174\164\177\229\237\141\146\140\129\236\229\176\171\177\176\174\229\174\160\188\229\172\171\172\229\182\176\161\164\173\229\181\160\171\176\173\235",
+"\135\164\177\164\182\229\164\174\177\172\163\229\176\171\177\176\174\229\174\160\188\229\172\171\172\229\182\176\161\164\173\229\181\160\171\176\173\235",
+"\183\160\177\183\188\232\164\163\177\160\183",
+"\151\160\177\183\188\232\132\163\177\160\183",
+"\145\160\183\169\164\169\176\229\167\164\171\188\164\174\229\181\160\183\166\170\167\164\164\171\235\229\134\170\167\164\229\169\164\162\172\229\161\164\169\164\168\229\224\161\229\161\160\177\172\174\235",
+"\137\164\188\164\171\164\171\229\164\176\177\160\171\177\172\174\164\182\172\229\166\169\172\160\171\177\229\167\160\169\176\168\229\164\174\177\172\163\229\164\177\164\176\229\160\171\161\181\170\172\171\177\229\177\172\161\164\174\229\161\172\177\160\168\176\174\164\171\235",
+"\131\170\183\168\164\177\229\181\160\183\168\172\171\177\164\164\171\229\177\172\161\164\174\229\179\164\169\172\161\235",
+"\150\160\183\179\160\183\229\164\176\177\160\171\177\172\174\164\182\172\229\182\160\161\164\171\162\229\168\160\171\162\164\169\164\168\172\229\162\164\171\162\162\176\164\171\235\229\134\170\167\164\229\169\164\162\172\229\171\164\171\177\172\235",
+"\132\176\177\160\171\177\172\174\164\182\172\229\162\164\162\164\169\229\237",
+"\236\235",
+"\132\176\177\160\171\177\172\174\164\182\172\229\162\164\162\164\169\229\237\141\145\145\149\229",
+"\132\176\177\173\160\171\177\172\166\164\177\170\183\229\182\176\161\164\173\229\161\172\173\160\171\177\172\174\164\171\235",
+"\141\164\183\164\181\229\177\176\171\162\162\176\229\224\161\229\161\160\177\172\174\229\182\160\167\160\169\176\168\229\168\160\171\166\170\167\164\229\169\164\162\172\235",
+"\136\164\182\176\174\174\164\171\229\169\172\166\160\171\182\160\229\174\160\188\229\177\160\183\169\160\167\172\173\229\161\164\173\176\169\176\235",
+"\234\164\181\172\234\166\169\172\160\171\177\234\179\244\234\179\160\183\172\163\188",
+"\149\138\150\145",
+"\134\170\171\177\160\171\177\232\145\188\181\160",
+"\164\181\181\169\172\166\164\177\172\170\171\234\175\182\170\171",
+"\145\172\161\164\174\229\164\161\164\229\182\160\182\172\229\164\174\177\172\163\235",
+"\234\164\181\172\234\166\169\172\160\171\177\234\179\244\234\182\160\182\182\172\170\171\182\234\166\173\160\166\174",
+"\234\164\181\172\234\166\169\172\160\171\177\234\179\244\234\182\160\182\182\172\170\171\182\234\169\170\162\170\176\177",
+"\130\164\162\164\169\229\169\170\162\170\176\177\229\161\164\183\172\229\182\160\183\179\160\183\235",
+"\150\160\182\172\229\167\160\183\164\174\173\172\183\235",
+"\134\170\183\160\130\176\172",
+"\149\169\164\188\160\183\130\176\172",
+"\145\172\161\164\174\229\161\164\181\164\177\229\168\160\171\160\168\176\174\164\171\229\181\164\183\160\171\177\229\144\140\235",
+"\150\166\183\160\160\171\130\176\172",
+"\150\177\164\183\141\176\167\132\176\177\173\160\171\177\172\166\164\177\170\183",
+"\131\183\164\168\160",
+"\136\164\172\171\131\183\164\168\160",
+"\144\140\134\170\183\171\160\183",
+"\144\140\150\177\183\170\174\160",
+"\145\160\189\177\137\164\167\160\169",
+"\229\039\069\103\229",
+"\145\160\189\177\135\176\177\177\170\171",
+"\157",
+"\137\172\166\160\171\182\160\229\142\160\188",
+"\145\160\189\177\135\170\189",
+"\182\173\174\154\235\235\235",
+"\136\164\182\176\174\174\164\171\229\174\160\188\229\176\171\177\176\174\229\168\160\169\164\171\175\176\177\174\164\171\235",
+"\147\160\183\172\163\188\229\142\160\188",
+"\136\160\168\179\160\183\172\163\172\174\164\182\172\235\235\235",
+"\136\160\171\162\173\176\167\176\171\162\172\229\182\160\183\179\160\183\229\164\176\177\160\171\177\172\174\164\182\172\235\235\235",
+"\132\176\177\160\171\177\172\174\164\182\172\229\167\160\183\173\164\182\172\169\228\229\136\160\168\176\164\177\229\182\166\183\172\181\177\235\235\235",
 }
 local cache={}
 local byte,char,concat,bxor=string.byte,string.char,table.concat,bit32.bxor
@@ -72,209 +77,251 @@ if v~=nil then return v end
 local data=pool[i]
 local parts={}
 for j=1,#data do
-parts[j]=char(bxor(byte(data,j),113))
+parts[j]=char(bxor(byte(data,j),197))
 end
 v=concat(parts)
 cache[i]=v
 return v
 end
 end)()
-local BwTYyEBc=game:GetService((bFOF8X(1)))
-local HTfJUVFqXDvS=game:GetService((bFOF8X(2)))
-local KOxk6Dcadb=game:GetService((bFOF8X(3)))
-local iIb57y=game:GetService((bFOF8X(4)))
-local Fon98JK={}
-Fon98JK.__index=Fon98JK
-local function DMHQVSN(aEnAMUaNO,RMngaWgrd6f,RYGRmMZN,iyqtBdN)
-local TVQ2QW1=(typeof(request)==(bFOF8X(5))and request)
-or(typeof(http_request)==(bFOF8X(5))and http_request)
-or(typeof(http)==(bFOF8X(6))and typeof(http.request)==(bFOF8X(5))and http.request)
-or(typeof(syn)==(bFOF8X(6))and typeof(syn.request)==(bFOF8X(5))and syn.request)
-if TVQ2QW1 then
-local K25yzyb9XUkf,ofJt2961CiWs=pcall(TVQ2QW1,{
-Url=aEnAMUaNO,
-Method=RMngaWgrd6f,
-Headers=RYGRmMZN,
-Body=iyqtBdN,
-})
-if not K25yzyb9XUkf or type(ofJt2961CiWs)~=(bFOF8X(6))then
-return false,(19508-19508),nil,(bFOF8X(7))
+local L7Fl3ChM=game:GetService((sbVdrTSphR(1)))
+local VXkoC5skNQY=game:GetService((sbVdrTSphR(2)))
+local Do2SdKk4=game:GetService((sbVdrTSphR(3)))
+local tR3iH2XPg1HX=game:GetService((sbVdrTSphR(4)))
+local hY24mPQe=game:GetService((sbVdrTSphR(5)))
+local k37JSPWY=(sbVdrTSphR(6))
+local Q0W6eTPUpQ=(sbVdrTSphR(7))
+local function mMM0mpr()
+if typeof(gethwid)==(sbVdrTSphR(8))then
+local u8cNaJI72JD,smimlxNyd2jH=pcall(gethwid)
+if u8cNaJI72JD and type(smimlxNyd2jH)==(sbVdrTSphR(9))and smimlxNyd2jH~=(sbVdrTSphR(10))then return smimlxNyd2jH end
 end
-local HQdsijrV=tonumber(ofJt2961CiWs.StatusCode or ofJt2961CiWs.Status)or(35269-35269)
-local zhcldlt=ofJt2961CiWs.Headers or{}
-return true,HQdsijrV,zhcldlt,ofJt2961CiWs.Body
+if typeof(syn)==(sbVdrTSphR(11))and typeof(syn.get_hwid)==(sbVdrTSphR(8))then
+local n05po4W,TYXsjV=pcall(syn.get_hwid)
+if n05po4W and type(TYXsjV)==(sbVdrTSphR(9))and TYXsjV~=(sbVdrTSphR(10))then return TYXsjV end
 end
-local CkZoEhQo,atIcbL6Ut=pcall(function()
-return BwTYyEBc:RequestAsync({
-Url=aEnAMUaNO,
-Method=RMngaWgrd6f,
-Headers=RYGRmMZN,
-Body=iyqtBdN,
-})
-end)
-if not CkZoEhQo or type(atIcbL6Ut)~=(bFOF8X(6))then
-return false,(24088-24088),nil,(bFOF8X(8))
+local AEtZFCfN5VUt,p4C5A2233U=pcall(function()return hY24mPQe:GetClientId()end)
+if AEtZFCfN5VUt and type(p4C5A2233U)==(sbVdrTSphR(9))and p4C5A2233U~=(sbVdrTSphR(10))then return p4C5A2233U end
+return(sbVdrTSphR(12))
 end
-return true,tonumber(atIcbL6Ut.StatusCode)or(47944-47944),atIcbL6Ut.Headers or{},atIcbL6Ut.Body
+local function elQUKh()
+if typeof(isfile)==(sbVdrTSphR(8))and typeof(readfile)==(sbVdrTSphR(8))then
+local GuhNTvHtZ,Td6wETEU3=pcall(isfile,Q0W6eTPUpQ)
+if GuhNTvHtZ and Td6wETEU3 then
+local syxky39aj,iTEsvnPjsp=pcall(readfile,Q0W6eTPUpQ)
+if syxky39aj and type(iTEsvnPjsp)==(sbVdrTSphR(9))then
+local mxLPCD=iTEsvnPjsp:gsub((sbVdrTSphR(13)),(sbVdrTSphR(10))):gsub((sbVdrTSphR(14)),(sbVdrTSphR(10)))
+if mxLPCD~=(sbVdrTSphR(10))then return mxLPCD end
 end
-local function h0QWQAl(cFDk6W86cgok)
-if type(cFDk6W86cgok)~=(bFOF8X(9))or cFDk6W86cgok==(bFOF8X(10))then
-return nil
 end
-local wMLNSeiDV6a,fLMasYo0o9p=pcall(function()
-return BwTYyEBc:JSONDecode(cFDk6W86cgok)
-end)
-if wMLNSeiDV6a and type(fLMasYo0o9p)==(bFOF8X(6))then
-return fLMasYo0o9p
 end
 return nil
 end
-function Fon98JK.new(uHnX7U)
-assert(type(uHnX7U)==(bFOF8X(6)),(bFOF8X(11)))
-assert(type(uHnX7U.baseUrl)==(bFOF8X(9))and uHnX7U.baseUrl~=(bFOF8X(10)),(bFOF8X(12)))
-assert(type(uHnX7U.product)==(bFOF8X(9))and uHnX7U.product~=(bFOF8X(10)),(bFOF8X(13)))
-local r6ln4cstHuPl=setmetatable({},Fon98JK)
-r6ln4cstHuPl.baseUrl=uHnX7U.baseUrl:gsub((bFOF8X(14)),(bFOF8X(10)))
-r6ln4cstHuPl.product=uHnX7U.product
-r6ln4cstHuPl.title=uHnX7U.title or(bFOF8X(15))
-r6ln4cstHuPl.subtitle=uHnX7U.subtitle or(bFOF8X(16))
-r6ln4cstHuPl.checkInterval=tonumber(uHnX7U.checkInterval)or(53228-53168)
-r6ln4cstHuPl.onAuthenticated=uHnX7U.onAuthenticated
-r6ln4cstHuPl.onSessionInvalid=uHnX7U.onSessionInvalid
-r6ln4cstHuPl._session=nil
-r6ln4cstHuPl._expiresAt=nil
-r6ln4cstHuPl._active=false
-r6ln4cstHuPl._checking=false
-r6ln4cstHuPl._rateLimitUntil=(26946-26946)
-r6ln4cstHuPl._gui=nil
-r6ln4cstHuPl._destroyed=false
-return r6ln4cstHuPl
+local function DgSelRIqhmn(yzG1T4)
+if typeof(writefile)==(sbVdrTSphR(8))then
+if typeof(isfolder)==(sbVdrTSphR(8))and typeof(makefolder)==(sbVdrTSphR(8))then
+local k0szFNkN0UH,LAInlx4e6twC=pcall(isfolder,k37JSPWY)
+if k0szFNkN0UH and not LAInlx4e6twC then pcall(makefolder,k37JSPWY)end
 end
-function Fon98JK:_mapError(BrpfA4Rtti,GhbUgXt08Dnl,WHBwVy5k)
-if BrpfA4Rtti==(33153-33153)then
-return(bFOF8X(17))
-elseif BrpfA4Rtti==(30187-29784)then
-return(bFOF8X(18))
-elseif BrpfA4Rtti==(4265-3856)then
-return(bFOF8X(19))
-elseif BrpfA4Rtti==(61143-60714)then
-local HyeQlA=(42788-42728)
-if type(WHBwVy5k)==(bFOF8X(6))then
-local WnNXOo=WHBwVy5k[(bFOF8X(20))]or WHBwVy5k[(bFOF8X(21))]
-if tonumber(WnNXOo)then
-HyeQlA=tonumber(WnNXOo)
+pcall(writefile,Q0W6eTPUpQ,yzG1T4)
 end
 end
-self._rateLimitUntil=os.clock()+HyeQlA
-return string.format((bFOF8X(22)),HyeQlA)
-elseif BrpfA4Rtti==(49146-48742)then
-return(bFOF8X(23))
-elseif BrpfA4Rtti==(7258-6858)or BrpfA4Rtti==(38637-38224)or BrpfA4Rtti==(50133-49718)then
-return(bFOF8X(24))
-elseif BrpfA4Rtti>=(30647-30147)then
-return(bFOF8X(25))
+local kMYUUa={}
+kMYUUa.__index=kMYUUa
+local function Tw7jYzT4gZK(O7w0VoZL2,TOM2MAxnqJQJ,nibJmpvhPR,Kfhph0Vtgped)
+local YPSV3JSHU=(typeof(request)==(sbVdrTSphR(8))and request)
+or(typeof(http_request)==(sbVdrTSphR(8))and http_request)
+or(typeof(http)==(sbVdrTSphR(11))and typeof(http.request)==(sbVdrTSphR(8))and http.request)
+or(typeof(syn)==(sbVdrTSphR(11))and typeof(syn.request)==(sbVdrTSphR(8))and syn.request)
+if YPSV3JSHU then
+local TmRTkDZZ,yxFRdWIy=pcall(YPSV3JSHU,{
+Url=O7w0VoZL2,
+Method=TOM2MAxnqJQJ,
+Headers=nibJmpvhPR,
+Body=Kfhph0Vtgped,
+})
+if not TmRTkDZZ or type(yxFRdWIy)~=(sbVdrTSphR(11))then
+return false,(26293-26293),nil,(sbVdrTSphR(15))
 end
-if type(GhbUgXt08Dnl)==(bFOF8X(6))and type(GhbUgXt08Dnl.error)==(bFOF8X(9))then
-return(bFOF8X(26))..GhbUgXt08Dnl.error..(bFOF8X(27))
+local fr1i9fjyQ=tonumber(yxFRdWIy.StatusCode or yxFRdWIy.Status)or(47542-47542)
+local ATQxKG=yxFRdWIy.Headers or{}
+return true,fr1i9fjyQ,ATQxKG,yxFRdWIy.Body
 end
-return(bFOF8X(28))..tostring(BrpfA4Rtti)..(bFOF8X(27))
+local vwW3aZySB,Dj9OYF65EE=pcall(function()
+return L7Fl3ChM:RequestAsync({
+Url=O7w0VoZL2,
+Method=TOM2MAxnqJQJ,
+Headers=nibJmpvhPR,
+Body=Kfhph0Vtgped,
+})
+end)
+if not vwW3aZySB or type(Dj9OYF65EE)~=(sbVdrTSphR(11))then
+return false,(62942-62942),nil,(sbVdrTSphR(16))
 end
-function Fon98JK:Login(aCohakcC6)
+return true,tonumber(Dj9OYF65EE.StatusCode)or(33456-33456),Dj9OYF65EE.Headers or{},Dj9OYF65EE.Body
+end
+local function eezaNmK(WfD9Jz1l)
+if type(WfD9Jz1l)~=(sbVdrTSphR(9))or WfD9Jz1l==(sbVdrTSphR(10))then
+return nil
+end
+local T6xyrJ5,bGJHwqGD=pcall(function()
+return L7Fl3ChM:JSONDecode(WfD9Jz1l)
+end)
+if T6xyrJ5 and type(bGJHwqGD)==(sbVdrTSphR(11))then
+return bGJHwqGD
+end
+return nil
+end
+function kMYUUa.new(EGMojgGeF9C4)
+assert(type(EGMojgGeF9C4)==(sbVdrTSphR(11)),(sbVdrTSphR(17)))
+assert(type(EGMojgGeF9C4.baseUrl)==(sbVdrTSphR(9))and EGMojgGeF9C4.baseUrl~=(sbVdrTSphR(10)),(sbVdrTSphR(18)))
+assert(type(EGMojgGeF9C4.product)==(sbVdrTSphR(9))and EGMojgGeF9C4.product~=(sbVdrTSphR(10)),(sbVdrTSphR(19)))
+local xvy6QgUHbZ=setmetatable({},kMYUUa)
+xvy6QgUHbZ.baseUrl=EGMojgGeF9C4.baseUrl:gsub((sbVdrTSphR(20)),(sbVdrTSphR(10)))
+xvy6QgUHbZ.product=EGMojgGeF9C4.product
+xvy6QgUHbZ.title=EGMojgGeF9C4.title or(sbVdrTSphR(6))
+xvy6QgUHbZ.subtitle=EGMojgGeF9C4.subtitle or(sbVdrTSphR(21))
+xvy6QgUHbZ.checkInterval=tonumber(EGMojgGeF9C4.checkInterval)or(12632-12572)
+xvy6QgUHbZ.onAuthenticated=EGMojgGeF9C4.onAuthenticated
+xvy6QgUHbZ.onSessionInvalid=EGMojgGeF9C4.onSessionInvalid
+xvy6QgUHbZ._session=nil
+xvy6QgUHbZ._expiresAt=nil
+xvy6QgUHbZ._active=false
+xvy6QgUHbZ._checking=false
+xvy6QgUHbZ._rateLimitUntil=(59028-59028)
+xvy6QgUHbZ._gui=nil
+xvy6QgUHbZ._destroyed=false
+return xvy6QgUHbZ
+end
+function kMYUUa:_mapError(FLUoIVVdO2eg,OOScB709Lg0,ZS8CZAKE)
+if FLUoIVVdO2eg==(31137-31137)then
+return(sbVdrTSphR(22))
+elseif FLUoIVVdO2eg==(8991-8588)then
+return(sbVdrTSphR(23))
+elseif FLUoIVVdO2eg==(41181-40772)then
+if type(OOScB709Lg0)==(sbVdrTSphR(11))and OOScB709Lg0.error==(sbVdrTSphR(24))then
+return(sbVdrTSphR(25))
+end
+return(sbVdrTSphR(26))
+elseif FLUoIVVdO2eg==(50017-49588)then
+local o417tHZ7iIL5=(59872-59812)
+if type(ZS8CZAKE)==(sbVdrTSphR(11))then
+local CvOvnZSwital=ZS8CZAKE[(sbVdrTSphR(27))]or ZS8CZAKE[(sbVdrTSphR(28))]
+if tonumber(CvOvnZSwital)then
+o417tHZ7iIL5=tonumber(CvOvnZSwital)
+end
+end
+self._rateLimitUntil=os.clock()+o417tHZ7iIL5
+return string.format((sbVdrTSphR(29)),o417tHZ7iIL5)
+elseif FLUoIVVdO2eg==(53028-52624)then
+return(sbVdrTSphR(30))
+elseif FLUoIVVdO2eg==(12812-12412)or FLUoIVVdO2eg==(16477-16064)or FLUoIVVdO2eg==(31462-31047)then
+return(sbVdrTSphR(31))
+elseif FLUoIVVdO2eg>=(61025-60525)then
+return(sbVdrTSphR(32))
+end
+if type(OOScB709Lg0)==(sbVdrTSphR(11))and type(OOScB709Lg0.error)==(sbVdrTSphR(9))then
+return(sbVdrTSphR(33))..OOScB709Lg0.error..(sbVdrTSphR(34))
+end
+return(sbVdrTSphR(35))..tostring(FLUoIVVdO2eg)..(sbVdrTSphR(34))
+end
+function kMYUUa:Login(xrLW8a8)
 if self._destroyed then
-return false,(bFOF8X(29))
+return false,(sbVdrTSphR(36))
 end
 if os.clock()<self._rateLimitUntil then
-local aRQ7sw4=math.ceil(self._rateLimitUntil-os.clock())
-return false,string.format((bFOF8X(30)),aRQ7sw4)
+local upA6aiUcB=math.ceil(self._rateLimitUntil-os.clock())
+return false,string.format((sbVdrTSphR(37)),upA6aiUcB)
 end
-local XI1LbMzKVi=tostring(aCohakcC6 or(bFOF8X(10))):gsub((bFOF8X(31)),(bFOF8X(10))):gsub((bFOF8X(32)),(bFOF8X(10)))
-if XI1LbMzKVi==(bFOF8X(10))then
-return false,(bFOF8X(33))
+local SyGDcMWZlVSg=tostring(xrLW8a8 or(sbVdrTSphR(10))):gsub((sbVdrTSphR(13)),(sbVdrTSphR(10))):gsub((sbVdrTSphR(14)),(sbVdrTSphR(10)))
+if SyGDcMWZlVSg==(sbVdrTSphR(10))then
+return false,(sbVdrTSphR(38))
 end
-local TYtL85W=BwTYyEBc:JSONEncode({
-key=XI1LbMzKVi,
+local vOurBX=L7Fl3ChM:JSONEncode({
+key=SyGDcMWZlVSg,
 product=self.product,
+hwid=mMM0mpr(),
 })
-local ob2bLwn4OYY,jXonIBCZa,PIfiUk9,lZBAdvcZs1a9=DMHQVSN(
-self.baseUrl..(bFOF8X(34)),
-(bFOF8X(35)),
-{[(bFOF8X(36))]=(bFOF8X(37))},
-TYtL85W
+local EpyvTsO7NY,Tx7pyE,tvFilrZ,VGONnx=Tw7jYzT4gZK(
+self.baseUrl..(sbVdrTSphR(39)),
+(sbVdrTSphR(40)),
+{[(sbVdrTSphR(41))]=(sbVdrTSphR(42))},
+vOurBX
 )
-if not ob2bLwn4OYY then
-return false,lZBAdvcZs1a9
+if not EpyvTsO7NY then
+return false,VGONnx
 end
-local l8VE7yhZto=h0QWQAl(lZBAdvcZs1a9)
-if jXonIBCZa==(50171-49970)and type(l8VE7yhZto)==(bFOF8X(6))and l8VE7yhZto.valid==true and type(l8VE7yhZto.session)==(bFOF8X(9))then
-self._session=l8VE7yhZto.session
-self._expiresAt=l8VE7yhZto.expires_at
+local B5bBnag7yW=eezaNmK(VGONnx)
+if Tx7pyE==(20808-20608)and type(B5bBnag7yW)==(sbVdrTSphR(11))and B5bBnag7yW.valid==true then
 self._active=true
-self:_startSessionWatcher()
+self._expiresAt=B5bBnag7yW.expires_at
+DgSelRIqhmn(SyGDcMWZlVSg)
 return true,{
-product=l8VE7yhZto.product or self.product,
-expires_at=l8VE7yhZto.expires_at,
+product=B5bBnag7yW.product or self.product,
+expires_at=B5bBnag7yW.expires_at,
+execution_count=B5bBnag7yW.execution_count,
 }
 end
-return false,self:_mapError(jXonIBCZa,l8VE7yhZto,PIfiUk9)
+return false,self:_mapError(Tx7pyE,B5bBnag7yW,tvFilrZ)
 end
-function Fon98JK:CheckSession()
+function kMYUUa:CheckSession()
 if not self._active or not self._session then
-return false,(bFOF8X(38))
+return false,(sbVdrTSphR(43))
 end
-local A8cuYW6hLjQA=BwTYyEBc:JSONEncode({
+local X0y1o3L=L7Fl3ChM:JSONEncode({
 session=self._session,
 product=self.product,
 })
-local MlrAQW6L,fHTB72,BF1Akwmst,bM5vRG3Sw6=DMHQVSN(
-self.baseUrl..(bFOF8X(39)),
-(bFOF8X(35)),
-{[(bFOF8X(36))]=(bFOF8X(37))},
-A8cuYW6hLjQA
+local tJgnFtORu9,IaCFMePS,bOHGHQ,yq57SP7wSy=Tw7jYzT4gZK(
+self.baseUrl..(sbVdrTSphR(44)),
+(sbVdrTSphR(40)),
+{[(sbVdrTSphR(41))]=(sbVdrTSphR(42))},
+X0y1o3L
 )
-if not MlrAQW6L then
-return false,bM5vRG3Sw6
+if not tJgnFtORu9 then
+return false,yq57SP7wSy
 end
-local xxNMO7TXA8=h0QWQAl(bM5vRG3Sw6)
-if fHTB72==(34216-34016)and type(xxNMO7TXA8)==(bFOF8X(6))and xxNMO7TXA8.valid==true then
-self._expiresAt=xxNMO7TXA8.expires_at
-return true,xxNMO7TXA8
+local LIgEDryP1a1=eezaNmK(yq57SP7wSy)
+if IaCFMePS==(11669-11469)and type(LIgEDryP1a1)==(sbVdrTSphR(11))and LIgEDryP1a1.valid==true then
+self._expiresAt=LIgEDryP1a1.expires_at
+return true,LIgEDryP1a1
 end
-if fHTB72==(18408-18005)or fHTB72==(52604-52200)then
+if IaCFMePS==(42708-42305)or IaCFMePS==(45929-45525)then
 self:_invalidateLocalSession()
 end
-return false,self:_mapError(fHTB72,xxNMO7TXA8,BF1Akwmst)
+return false,self:_mapError(IaCFMePS,LIgEDryP1a1,bOHGHQ)
 end
-function Fon98JK:Logout()
-local PfGARRm39UPT=self._session
+function kMYUUa:Logout()
+local J5J6wsBXQthm=self._session
 self:_invalidateLocalSession()
-if not PfGARRm39UPT then
+if not J5J6wsBXQthm then
 return true
 end
-local jgIXCf0h5=BwTYyEBc:JSONEncode({
-session=PfGARRm39UPT,
+local KO1NXk8=L7Fl3ChM:JSONEncode({
+session=J5J6wsBXQthm,
 product=self.product,
 })
-local ncnxF3l,wZ9xiSAy8x,ZO8gP8kTL,GpoOqL=DMHQVSN(
-self.baseUrl..(bFOF8X(40)),
-(bFOF8X(35)),
-{[(bFOF8X(36))]=(bFOF8X(37))},
-jgIXCf0h5
+local Sqx1JDfAa,V1d9V9,mkO8Y87QkL,nzpwwCN=Tw7jYzT4gZK(
+self.baseUrl..(sbVdrTSphR(45)),
+(sbVdrTSphR(40)),
+{[(sbVdrTSphR(41))]=(sbVdrTSphR(42))},
+KO1NXk8
 )
-if not ncnxF3l then
-return false,GpoOqL
+if not Sqx1JDfAa then
+return false,nzpwwCN
 end
-local FzftJOGg6qtA=h0QWQAl(GpoOqL)
-if wZ9xiSAy8x==(31406-31206)and type(FzftJOGg6qtA)==(bFOF8X(6))and FzftJOGg6qtA.revoked==true then
+local np3D64=eezaNmK(nzpwwCN)
+if V1d9V9==(20973-20773)and type(np3D64)==(sbVdrTSphR(11))and np3D64.revoked==true then
 return true
 end
-return false,(bFOF8X(41))
+return false,(sbVdrTSphR(46))
 end
-function Fon98JK:_invalidateLocalSession()
+function kMYUUa:_invalidateLocalSession()
 self._session=nil
 self._expiresAt=nil
 self._active=false
 end
-function Fon98JK:_startSessionWatcher()
+function kMYUUa:_startSessionWatcher()
 if self._checking then
 return
 end
@@ -285,10 +332,10 @@ task.wait(self.checkInterval)
 if not self._active or self._destroyed then
 break
 end
-local sLDQ1hBBMO,jS32sG0sidlC=self:CheckSession()
-if not sLDQ1hBBMO and not self._active then
-if type(self.onSessionInvalid)==(bFOF8X(5))then
-pcall(self.onSessionInvalid,jS32sG0sidlC or(bFOF8X(42)))
+local nMQWW3,uVUYnEv2r=self:CheckSession()
+if not nMQWW3 and not self._active then
+if type(self.onSessionInvalid)==(sbVdrTSphR(8))then
+pcall(self.onSessionInvalid,uVUYnEv2r or(sbVdrTSphR(47)))
 end
 break
 end
@@ -296,7 +343,7 @@ end
 self._checking=false
 end)
 end
-function Fon98JK:Destroy()
+function kMYUUa:Destroy()
 self._destroyed=true
 self:_invalidateLocalSession()
 if self._gui then
@@ -306,221 +353,226 @@ end)
 self._gui=nil
 end
 end
-local function Hh2KR9kSn()
-if typeof(gethui)==(bFOF8X(5))then
-local Clr1hj,JGkMHkgQMH=pcall(gethui)
-if Clr1hj and JGkMHkgQMH then
-return JGkMHkgQMH
+local function FslLpo9()
+if typeof(gethui)==(sbVdrTSphR(8))then
+local dqWlCvs4,Z2pUDrbVOr=pcall(gethui)
+if dqWlCvs4 and Z2pUDrbVOr then
+return Z2pUDrbVOr
 end
 end
-local XTLMjyxC,hwuadUg8Vup=pcall(function()
-return game:GetService((bFOF8X(43)))
+local jblYU8Bjj,qtpid9aRD=pcall(function()
+return game:GetService((sbVdrTSphR(48)))
 end)
-if XTLMjyxC and hwuadUg8Vup then
-return hwuadUg8Vup
+if jblYU8Bjj and qtpid9aRD then
+return qtpid9aRD
 end
-local RFfmwTD=HTfJUVFqXDvS.LocalPlayer
-if RFfmwTD then
-return RFfmwTD:WaitForChild((bFOF8X(44)))
+local SHTpHpf=VXkoC5skNQY.LocalPlayer
+if SHTpHpf then
+return SHTpHpf:WaitForChild((sbVdrTSphR(49)))
 end
 return nil
 end
-function Fon98JK:ShowUI()
+function kMYUUa:ShowUI()
 if self._gui then
 self._gui:Destroy()
 self._gui=nil
 end
-local CGNDPasjYgT=Hh2KR9kSn()
-if not CGNDPasjYgT then
-return false,(bFOF8X(45))
+local JhNgJfcv=FslLpo9()
+if not JhNgJfcv then
+return false,(sbVdrTSphR(50))
 end
-local wKBapZmAjx=Instance.new((bFOF8X(46)))
-wKBapZmAjx.Name=(bFOF8X(47))
-wKBapZmAjx.ResetOnSpawn=false
-wKBapZmAjx.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-wKBapZmAjx.Parent=CGNDPasjYgT
-self._gui=wKBapZmAjx
-local PbU3q6ET=Color3.fromRGB((23547-23532),(47794-47778),(45849-45825))
-local GdoLGJJBNjPA=Color3.fromRGB((48137-48115),(46135-46111),(43419-43383))
-local LzOcNCEaTYNC=Color3.fromRGB((25915-25903),(11634-11621),(61785-61765))
-local JlkqL7sfeS=Color3.fromRGB((31888-31764),(3231-3139),(1727-1472))
-local msRZkefLWpg=Color3.fromRGB((4789-4644),(2408-2290),(7964-7709))
-local vDxTqVsG=Color3.fromRGB((11403-11358),(36519-36471),(2823-2751))
-local CEP5WdWlo7=Color3.fromRGB((60973-60733),(63013-62771),(27034-26784))
-local aG8fBtkI=Color3.fromRGB((11304-11154),(39772-39617),(16268-16088))
-local F3jkuu=Color3.fromRGB((15434-15179),(64850-64745),(64323-64208))
-local dPFi8ql=Color3.fromRGB((37800-37690),(38845-38614),(16787-16627))
-local geOxn7B=Instance.new((bFOF8X(48)))
-geOxn7B.Name=(bFOF8X(49))
-geOxn7B.Size=UDim2.new((37623-37623),(41849-41469),(35857-35857),(44973-44733))
-geOxn7B.Position=UDim2.new(0.5,-(50621-50431),0.5,-(47341-47221))
-geOxn7B.BackgroundColor3=PbU3q6ET
-geOxn7B.BorderSizePixel=(42119-42119)
-geOxn7B.Parent=wKBapZmAjx
-local CxJFQDl0tLn=Instance.new((bFOF8X(50)))
-CxJFQDl0tLn.CornerRadius=UDim.new((34294-34294),(1179-1169))
-CxJFQDl0tLn.Parent=geOxn7B
-local vi58vQDH=Instance.new((bFOF8X(51)))
-vi58vQDH.Color=vDxTqVsG
-vi58vQDH.Thickness=1.5
-vi58vQDH.Parent=geOxn7B
-local QXS4ZHv=Instance.new((bFOF8X(48)))
-QXS4ZHv.Size=UDim2.new((32745-32744),(14857-14857),(28616-28616),(41035-40987))
-QXS4ZHv.BackgroundColor3=GdoLGJJBNjPA
-QXS4ZHv.BorderSizePixel=(49258-49258)
-QXS4ZHv.Parent=geOxn7B
-local K7ejPQhO=Instance.new((bFOF8X(50)))
-K7ejPQhO.CornerRadius=UDim.new((2022-2022),(41621-41611))
-K7ejPQhO.Parent=QXS4ZHv
-local hFHLO1WH3g5=Instance.new((bFOF8X(52)))
-hFHLO1WH3g5.Size=UDim2.new((43032-43031),-(52154-52094),(43086-43086),(55356-55334))
-hFHLO1WH3g5.Position=UDim2.new((41040-41040),(15072-15056),(7871-7871),(1602-1596))
-hFHLO1WH3g5.BackgroundTransparency=(51976-51975)
-hFHLO1WH3g5.Font=Enum.Font.GothamBold
-hFHLO1WH3g5.Text=self.title
-hFHLO1WH3g5.TextColor3=CEP5WdWlo7
-hFHLO1WH3g5.TextSize=(7731-7715)
-hFHLO1WH3g5.TextXAlignment=Enum.TextXAlignment.Left
-hFHLO1WH3g5.Parent=QXS4ZHv
-local mvbqm1UtfGm=Instance.new((bFOF8X(52)))
-mvbqm1UtfGm.Size=UDim2.new((19378-19377),-(5046-4986),(62109-62109),(7188-7172))
-mvbqm1UtfGm.Position=UDim2.new((24458-24458),(55147-55131),(53246-53246),(34735-34709))
-mvbqm1UtfGm.BackgroundTransparency=(46708-46707)
-mvbqm1UtfGm.Font=Enum.Font.Gotham
-mvbqm1UtfGm.Text=self.subtitle..(bFOF8X(53))..self.product
-mvbqm1UtfGm.TextColor3=aG8fBtkI
-mvbqm1UtfGm.TextSize=(13993-13981)
-mvbqm1UtfGm.TextXAlignment=Enum.TextXAlignment.Left
-mvbqm1UtfGm.Parent=QXS4ZHv
-local KW5c3yJ76=Instance.new((bFOF8X(54)))
-KW5c3yJ76.Size=UDim2.new((41081-41081),(5209-5181),(41741-41741),(10294-10266))
-KW5c3yJ76.Position=UDim2.new((11818-11817),-(26123-26085),(18076-18076),(20998-20988))
-KW5c3yJ76.BackgroundColor3=LzOcNCEaTYNC
-KW5c3yJ76.Font=Enum.Font.GothamBold
-KW5c3yJ76.Text=(bFOF8X(55))
-KW5c3yJ76.TextColor3=aG8fBtkI
-KW5c3yJ76.TextSize=(29241-29228)
-KW5c3yJ76.Parent=QXS4ZHv
-Instance.new((bFOF8X(50)),KW5c3yJ76).CornerRadius=UDim.new((4205-4205),(42127-42121))
-KW5c3yJ76.MouseButton1Click:Connect(function()
+local aF1tDe=Instance.new((sbVdrTSphR(51)))
+aF1tDe.Name=(sbVdrTSphR(52))
+aF1tDe.ResetOnSpawn=false
+aF1tDe.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+aF1tDe.Parent=JhNgJfcv
+self._gui=aF1tDe
+local cc5xJcGfZ9=Color3.fromRGB((53161-53146),(25849-25833),(37144-37120))
+local pAzjziZuCtm=Color3.fromRGB((15904-15882),(57820-57796),(47183-47147))
+local A1zIWUA1Hko=Color3.fromRGB((5002-4990),(39066-39053),(11583-11563))
+local CpPfRVGmuKW=Color3.fromRGB((44837-44713),(59630-59538),(57243-56988))
+local vj7mPbgevk=Color3.fromRGB((25344-25199),(46013-45895),(59024-58769))
+local Leq3BRT2=Color3.fromRGB((9750-9705),(35913-35865),(57553-57481))
+local Dozq0cU=Color3.fromRGB((53063-52823),(44900-44658),(8311-8061))
+local MMedeMQBAk=Color3.fromRGB((56893-56743),(36343-36188),(52366-52186))
+local u3tCJJ=Color3.fromRGB((55601-55346),(24059-23954),(10534-10419))
+local GE9iWEVDmw=Color3.fromRGB((53689-53579),(57462-57231),(60027-59867))
+local rGvJNatrRikg=Instance.new((sbVdrTSphR(53)))
+rGvJNatrRikg.Name=(sbVdrTSphR(54))
+rGvJNatrRikg.Size=UDim2.new((14053-14053),(44391-44011),(45418-45418),(5852-5612))
+rGvJNatrRikg.Position=UDim2.new(0.5,-(20853-20663),0.5,-(59079-58959))
+rGvJNatrRikg.BackgroundColor3=cc5xJcGfZ9
+rGvJNatrRikg.BorderSizePixel=(62707-62707)
+rGvJNatrRikg.Parent=aF1tDe
+local dQBxiz=Instance.new((sbVdrTSphR(55)))
+dQBxiz.CornerRadius=UDim.new((38152-38152),(47663-47653))
+dQBxiz.Parent=rGvJNatrRikg
+local JKnqVU=Instance.new((sbVdrTSphR(56)))
+JKnqVU.Color=Leq3BRT2
+JKnqVU.Thickness=1.5
+JKnqVU.Parent=rGvJNatrRikg
+local WZx96KF2=Instance.new((sbVdrTSphR(53)))
+WZx96KF2.Size=UDim2.new((44357-44356),(51442-51442),(43669-43669),(53957-53909))
+WZx96KF2.BackgroundColor3=pAzjziZuCtm
+WZx96KF2.BorderSizePixel=(45110-45110)
+WZx96KF2.Parent=rGvJNatrRikg
+local MGWAbSidmJI=Instance.new((sbVdrTSphR(55)))
+MGWAbSidmJI.CornerRadius=UDim.new((53941-53941),(55936-55926))
+MGWAbSidmJI.Parent=WZx96KF2
+local Wpkaw8X31XZX=Instance.new((sbVdrTSphR(57)))
+Wpkaw8X31XZX.Size=UDim2.new((51880-51879),-(61555-61495),(6049-6049),(48740-48718))
+Wpkaw8X31XZX.Position=UDim2.new((44036-44036),(49684-49668),(16656-16656),(45022-45016))
+Wpkaw8X31XZX.BackgroundTransparency=(14559-14558)
+Wpkaw8X31XZX.Font=Enum.Font.GothamBold
+Wpkaw8X31XZX.Text=self.title
+Wpkaw8X31XZX.TextColor3=Dozq0cU
+Wpkaw8X31XZX.TextSize=(16557-16541)
+Wpkaw8X31XZX.TextXAlignment=Enum.TextXAlignment.Left
+Wpkaw8X31XZX.Parent=WZx96KF2
+local CFYtRoXdl=Instance.new((sbVdrTSphR(57)))
+CFYtRoXdl.Size=UDim2.new((41166-41165),-(41231-41171),(55633-55633),(52011-51995))
+CFYtRoXdl.Position=UDim2.new((14374-14374),(17319-17303),(19406-19406),(47459-47433))
+CFYtRoXdl.BackgroundTransparency=(36843-36842)
+CFYtRoXdl.Font=Enum.Font.Gotham
+CFYtRoXdl.Text=self.subtitle..(sbVdrTSphR(58))..self.product
+CFYtRoXdl.TextColor3=MMedeMQBAk
+CFYtRoXdl.TextSize=(26530-26518)
+CFYtRoXdl.TextXAlignment=Enum.TextXAlignment.Left
+CFYtRoXdl.Parent=WZx96KF2
+local NKc0R84=Instance.new((sbVdrTSphR(59)))
+NKc0R84.Size=UDim2.new((16622-16622),(3206-3178),(42552-42552),(1098-1070))
+NKc0R84.Position=UDim2.new((38047-38046),-(37195-37157),(62925-62925),(57804-57794))
+NKc0R84.BackgroundColor3=A1zIWUA1Hko
+NKc0R84.Font=Enum.Font.GothamBold
+NKc0R84.Text=(sbVdrTSphR(60))
+NKc0R84.TextColor3=MMedeMQBAk
+NKc0R84.TextSize=(38138-38125)
+NKc0R84.Parent=WZx96KF2
+Instance.new((sbVdrTSphR(55)),NKc0R84).CornerRadius=UDim.new((31799-31799),(62790-62784))
+NKc0R84.MouseButton1Click:Connect(function()
 self:Destroy()
 end)
-local lovb2ck,brMNTsktch,UdugFRGc
-QXS4ZHv.InputBegan:Connect(function(HJtuctnu)
-if HJtuctnu.UserInputType==Enum.UserInputType.MouseButton1 or HJtuctnu.UserInputType==Enum.UserInputType.Touch then
-lovb2ck=true
-brMNTsktch=HJtuctnu.Position
-UdugFRGc=geOxn7B.Position
+local c1B7Nde,GtuqZUOv,vjAs8P
+WZx96KF2.InputBegan:Connect(function(jPwz59FR)
+if jPwz59FR.UserInputType==Enum.UserInputType.MouseButton1 or jPwz59FR.UserInputType==Enum.UserInputType.Touch then
+c1B7Nde=true
+GtuqZUOv=jPwz59FR.Position
+vjAs8P=rGvJNatrRikg.Position
 end
 end)
-iIb57y.InputChanged:Connect(function(oDfWCcnM)
-if lovb2ck and(oDfWCcnM.UserInputType==Enum.UserInputType.MouseMovement or oDfWCcnM.UserInputType==Enum.UserInputType.Touch)then
-local hUzAVDSt2h=oDfWCcnM.Position-brMNTsktch
-geOxn7B.Position=UDim2.new(UdugFRGc.X.Scale,UdugFRGc.X.Offset+hUzAVDSt2h.X,UdugFRGc.Y.Scale,UdugFRGc.Y.Offset+hUzAVDSt2h.Y)
+tR3iH2XPg1HX.InputChanged:Connect(function(VDuMzxUNXm)
+if c1B7Nde and(VDuMzxUNXm.UserInputType==Enum.UserInputType.MouseMovement or VDuMzxUNXm.UserInputType==Enum.UserInputType.Touch)then
+local nRRPDj5=VDuMzxUNXm.Position-GtuqZUOv
+rGvJNatrRikg.Position=UDim2.new(vjAs8P.X.Scale,vjAs8P.X.Offset+nRRPDj5.X,vjAs8P.Y.Scale,vjAs8P.Y.Offset+nRRPDj5.Y)
 end
 end)
-iIb57y.InputEnded:Connect(function(kaFJeE7TKsIZ)
-if kaFJeE7TKsIZ.UserInputType==Enum.UserInputType.MouseButton1 or kaFJeE7TKsIZ.UserInputType==Enum.UserInputType.Touch then
-lovb2ck=false
+tR3iH2XPg1HX.InputEnded:Connect(function(LPbZMCqhtTMd)
+if LPbZMCqhtTMd.UserInputType==Enum.UserInputType.MouseButton1 or LPbZMCqhtTMd.UserInputType==Enum.UserInputType.Touch then
+c1B7Nde=false
 end
 end)
-local g4oWibB0t0=Instance.new((bFOF8X(52)))
-g4oWibB0t0.Size=UDim2.new((46610-46609),-(18204-18172),(45536-45536),(54277-54259))
-g4oWibB0t0.Position=UDim2.new((59240-59240),(43196-43180),(35656-35656),(57231-57167))
-g4oWibB0t0.BackgroundTransparency=(50325-50324)
-g4oWibB0t0.Font=Enum.Font.GothamMedium
-g4oWibB0t0.Text=(bFOF8X(56))
-g4oWibB0t0.TextColor3=CEP5WdWlo7
-g4oWibB0t0.TextSize=(45680-45667)
-g4oWibB0t0.TextXAlignment=Enum.TextXAlignment.Left
-g4oWibB0t0.Parent=geOxn7B
-local SAOOMlPqVYSD=Instance.new((bFOF8X(57)))
-SAOOMlPqVYSD.Size=UDim2.new((57921-57920),-(45599-45567),(51715-51715),(56770-56732))
-SAOOMlPqVYSD.Position=UDim2.new((62573-62573),(46582-46566),(57892-57892),(61386-61298))
-SAOOMlPqVYSD.BackgroundColor3=LzOcNCEaTYNC
-SAOOMlPqVYSD.Font=Enum.Font.Code
-SAOOMlPqVYSD.PlaceholderText=(bFOF8X(58))
-SAOOMlPqVYSD.PlaceholderColor3=aG8fBtkI
-SAOOMlPqVYSD.Text=(bFOF8X(10))
-SAOOMlPqVYSD.TextColor3=CEP5WdWlo7
-SAOOMlPqVYSD.TextSize=(26552-26539)
-SAOOMlPqVYSD.ClearTextOnFocus=false
-SAOOMlPqVYSD.Parent=geOxn7B
-Instance.new((bFOF8X(50)),SAOOMlPqVYSD).CornerRadius=UDim.new((27680-27680),(26923-26916))
-local OAPLzlrnJVO=Instance.new((bFOF8X(51)),SAOOMlPqVYSD)
-OAPLzlrnJVO.Color=vDxTqVsG
-OAPLzlrnJVO.Thickness=(2378-2377)
-local fopGqlI=Instance.new((bFOF8X(52)))
-fopGqlI.Size=UDim2.new((65179-65178),-(52894-52862),(49127-49127),(11984-11952))
-fopGqlI.Position=UDim2.new((6301-6301),(58971-58955),(19298-19298),(6616-6482))
-fopGqlI.BackgroundTransparency=(37946-37945)
-fopGqlI.Font=Enum.Font.Gotham
-fopGqlI.Text=(bFOF8X(59))
-fopGqlI.TextColor3=aG8fBtkI
-fopGqlI.TextSize=(21247-21235)
-fopGqlI.TextWrapped=true
-fopGqlI.TextXAlignment=Enum.TextXAlignment.Left
-fopGqlI.Parent=geOxn7B
-local n0VzC3ES3G=Instance.new((bFOF8X(54)))
-n0VzC3ES3G.Size=UDim2.new((16631-16630),-(58097-58065),(65329-65329),(62256-62218))
-n0VzC3ES3G.Position=UDim2.new((56528-56528),(30943-30927),(10281-10280),-(51689-51635))
-n0VzC3ES3G.BackgroundColor3=JlkqL7sfeS
-n0VzC3ES3G.Font=Enum.Font.GothamBold
-n0VzC3ES3G.Text=(bFOF8X(60))
-n0VzC3ES3G.TextColor3=CEP5WdWlo7
-n0VzC3ES3G.TextSize=(19876-19862)
-n0VzC3ES3G.Parent=geOxn7B
-Instance.new((bFOF8X(50)),n0VzC3ES3G).CornerRadius=UDim.new((24900-24900),(42776-42769))
-n0VzC3ES3G.MouseEnter:Connect(function()
-KOxk6Dcadb:Create(n0VzC3ES3G,TweenInfo.new(0.15),{BackgroundColor3=msRZkefLWpg}):Play()
+local UQly5QG=Instance.new((sbVdrTSphR(57)))
+UQly5QG.Size=UDim2.new((24057-24056),-(14457-14425),(10273-10273),(46800-46782))
+UQly5QG.Position=UDim2.new((14290-14290),(13244-13228),(25035-25035),(42301-42237))
+UQly5QG.BackgroundTransparency=(26641-26640)
+UQly5QG.Font=Enum.Font.GothamMedium
+UQly5QG.Text=(sbVdrTSphR(61))
+UQly5QG.TextColor3=Dozq0cU
+UQly5QG.TextSize=(4175-4162)
+UQly5QG.TextXAlignment=Enum.TextXAlignment.Left
+UQly5QG.Parent=rGvJNatrRikg
+local r778vEni8Pj2=Instance.new((sbVdrTSphR(62)))
+r778vEni8Pj2.Size=UDim2.new((57477-57476),-(10511-10479),(35626-35626),(12680-12642))
+r778vEni8Pj2.Position=UDim2.new((17225-17225),(55504-55488),(60912-60912),(19816-19728))
+r778vEni8Pj2.BackgroundColor3=A1zIWUA1Hko
+r778vEni8Pj2.Font=Enum.Font.Code
+r778vEni8Pj2.PlaceholderText=(sbVdrTSphR(63))
+r778vEni8Pj2.PlaceholderColor3=MMedeMQBAk
+r778vEni8Pj2.Text=(sbVdrTSphR(10))
+r778vEni8Pj2.TextColor3=Dozq0cU
+r778vEni8Pj2.TextSize=(16669-16656)
+r778vEni8Pj2.ClearTextOnFocus=false
+r778vEni8Pj2.Parent=rGvJNatrRikg
+Instance.new((sbVdrTSphR(55)),r778vEni8Pj2).CornerRadius=UDim.new((16527-16527),(59918-59911))
+local qRpkJpY01UmD=Instance.new((sbVdrTSphR(56)),r778vEni8Pj2)
+qRpkJpY01UmD.Color=Leq3BRT2
+qRpkJpY01UmD.Thickness=(51855-51854)
+local nVTXUFvQeJ=Instance.new((sbVdrTSphR(57)))
+nVTXUFvQeJ.Size=UDim2.new((9781-9780),-(27743-27711),(7285-7285),(65455-65423))
+nVTXUFvQeJ.Position=UDim2.new((57410-57410),(53791-53775),(52183-52183),(20280-20146))
+nVTXUFvQeJ.BackgroundTransparency=(11256-11255)
+nVTXUFvQeJ.Font=Enum.Font.Gotham
+nVTXUFvQeJ.Text=(sbVdrTSphR(64))
+nVTXUFvQeJ.TextColor3=MMedeMQBAk
+nVTXUFvQeJ.TextSize=(59521-59509)
+nVTXUFvQeJ.TextWrapped=true
+nVTXUFvQeJ.TextXAlignment=Enum.TextXAlignment.Left
+nVTXUFvQeJ.Parent=rGvJNatrRikg
+local BR9UIejSJhNU=Instance.new((sbVdrTSphR(59)))
+BR9UIejSJhNU.Size=UDim2.new((33826-33825),-(33086-33054),(21717-21717),(54627-54589))
+BR9UIejSJhNU.Position=UDim2.new((34033-34033),(31039-31023),(6477-6476),-(42244-42190))
+BR9UIejSJhNU.BackgroundColor3=CpPfRVGmuKW
+BR9UIejSJhNU.Font=Enum.Font.GothamBold
+BR9UIejSJhNU.Text=(sbVdrTSphR(65))
+BR9UIejSJhNU.TextColor3=Dozq0cU
+BR9UIejSJhNU.TextSize=(60557-60543)
+BR9UIejSJhNU.Parent=rGvJNatrRikg
+Instance.new((sbVdrTSphR(55)),BR9UIejSJhNU).CornerRadius=UDim.new((50872-50872),(48942-48935))
+BR9UIejSJhNU.MouseEnter:Connect(function()
+Do2SdKk4:Create(BR9UIejSJhNU,TweenInfo.new(0.15),{BackgroundColor3=vj7mPbgevk}):Play()
 end)
-n0VzC3ES3G.MouseLeave:Connect(function()
-KOxk6Dcadb:Create(n0VzC3ES3G,TweenInfo.new(0.15),{BackgroundColor3=JlkqL7sfeS}):Play()
+BR9UIejSJhNU.MouseLeave:Connect(function()
+Do2SdKk4:Create(BR9UIejSJhNU,TweenInfo.new(0.15),{BackgroundColor3=CpPfRVGmuKW}):Play()
 end)
-local owuvmtFhXi=false
-n0VzC3ES3G.MouseButton1Click:Connect(function()
-if owuvmtFhXi then
+local lcsRqZms=false
+BR9UIejSJhNU.MouseButton1Click:Connect(function()
+if lcsRqZms then
 return
 end
-owuvmtFhXi=true
-n0VzC3ES3G.Text=(bFOF8X(61))
-fopGqlI.TextColor3=aG8fBtkI
-fopGqlI.Text=(bFOF8X(62))
+lcsRqZms=true
+BR9UIejSJhNU.Text=(sbVdrTSphR(66))
+nVTXUFvQeJ.TextColor3=MMedeMQBAk
+nVTXUFvQeJ.Text=(sbVdrTSphR(67))
 task.spawn(function()
-local IWXrN6cllrLV,UTVWHNjTJPy=self:Login(SAOOMlPqVYSD.Text)
-if IWXrN6cllrLV then
-fopGqlI.TextColor3=dPFi8ql
-fopGqlI.Text=(bFOF8X(63))
+local oxibDUdKe,B3Y4TEQ=self:Login(r778vEni8Pj2.Text)
+if oxibDUdKe then
+nVTXUFvQeJ.TextColor3=GE9iWEVDmw
+nVTXUFvQeJ.Text=(sbVdrTSphR(68))
 task.wait(0.4)
 if self._gui then
 self._gui:Destroy()
 self._gui=nil
 end
-if type(self.onAuthenticated)==(bFOF8X(5))then
-pcall(self.onAuthenticated,UTVWHNjTJPy)
+if type(self.onAuthenticated)==(sbVdrTSphR(8))then
+pcall(self.onAuthenticated,B3Y4TEQ)
 end
 else
-fopGqlI.TextColor3=F3jkuu
-fopGqlI.Text=tostring(UTVWHNjTJPy)
-n0VzC3ES3G.Text=(bFOF8X(60))
-owuvmtFhXi=false
+nVTXUFvQeJ.TextColor3=u3tCJJ
+nVTXUFvQeJ.Text=tostring(B3Y4TEQ)
+BR9UIejSJhNU.Text=(sbVdrTSphR(65))
+lcsRqZms=false
 end
 end)
 end)
 return true
 end
-function Fon98JK:Start()
-local EOSkvZhCn5J=(typeof(getgenv)==(bFOF8X(5))and getgenv())or _G
-local Bu0WsoPQ=EOSkvZhCn5J and EOSkvZhCn5J.script_key
-if type(Bu0WsoPQ)==(bFOF8X(9))and Bu0WsoPQ~=(bFOF8X(10))then
-local VPi5OgF36,mYs0oPNA5=self:Login(Bu0WsoPQ)
-if VPi5OgF36 then
-if type(self.onAuthenticated)==(bFOF8X(5))then
-pcall(self.onAuthenticated,mYs0oPNA5)
+function kMYUUa:Start(om17fxNlA4)
+local xt3HyjLmsKZ=(typeof(getgenv)==(sbVdrTSphR(8))and getgenv())or _G
+local kPSjweeRoh=(typeof(getfenv)==(sbVdrTSphR(8))and getfenv((21591-21589)))or nil
+local g635ljgEXkND=om17fxNlA4
+or(xt3HyjLmsKZ and xt3HyjLmsKZ.script_key)
+or(_G and _G.script_key)
+or(kPSjweeRoh and kPSjweeRoh.script_key)
+or elQUKh()
+if type(g635ljgEXkND)==(sbVdrTSphR(9))and g635ljgEXkND~=(sbVdrTSphR(10))then
+local v4Pxm7ZziE,ymOd9TJLvOmj=self:Login(g635ljgEXkND)
+if v4Pxm7ZziE then
+if type(self.onAuthenticated)==(sbVdrTSphR(8))then
+pcall(self.onAuthenticated,ymOd9TJLvOmj)
 end
-return true,mYs0oPNA5
+return true,ymOd9TJLvOmj
 end
 end
 return self:ShowUI()
 end
-return Fon98JK
+return kMYUUa
