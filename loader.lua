@@ -1,18 +1,18 @@
-local YdAv9VxYAx2J=(function()
+local uKH8YYQnAFpi=(function()
 local pool={
-"\018\014\014\010\009\064\085\085\009\014\027\008\018\015\024\087\027\015\014\018\084\028\027\008\019\009\027\008\030\019\027\020\009\003\027\018\073\072\074\084\013\021\008\017\031\008\009\084\030\031\012",
-"\018\014\014\010\009\064\085\085\008\027\013\084\029\019\014\018\015\024\015\009\031\008\025\021\020\014\031\020\014\084\025\021\023\085\041\022\031\031\010\003\041\014\027\008\074\075\085\041\014\027\008\050\015\024\085\008\031\028\009\085\018\031\027\030\009\085\023\027\019\020\085\009\014\027\008\018\015\024\037\027\015\014\018\031\020\014\019\025\027\014\021\008\084\022\015\027",
-"\057\018\021\010\090\027\090\046\008\031\031\090\027\020\030\090\061\008\021\013\090\027\020\090\063\029\029",
-"\025\018\021\010\027\014\008\031\031",
-"\018\014\014\010\009\064\085\085\008\027\013\084\029\019\014\018\015\024\015\009\031\008\025\021\020\014\031\020\014\084\025\021\023\085\041\022\031\031\010\003\041\014\027\008\074\075\085\041\014\027\008\050\015\024\085\008\031\028\009\085\018\031\027\030\009\085\023\027\019\020\085\025\018\021\010\027\014\008\031\031\027\020\030\029\008\021\013\027\020\031\029\029\069\014\071",
-"\033\041\014\027\008\050\015\024\039\090\061\027\023\031\090\019\020\019\090\024\031\022\015\023\090\030\019\030\015\017\015\020\029\090\082\042\022\027\025\031\051\030\064\090",
-"\083\084",
-"\069\014\071",
-"\041\014\027\008\050\015\024",
-"\028\015\020\025\014\019\021\020",
-"\033\041\014\027\008\050\015\024\039\090\061\027\029\027\022\090\023\031\023\015\027\014\090\009\025\008\019\010\014\090\029\027\023\031\064\090",
-"\033\041\014\027\008\050\015\024\039\090\041\031\009\019\090\024\031\008\027\017\018\019\008\064\090",
-"\009\025\008\019\010\014\037\017\031\003",
+"\174\178\178\182\181\252\233\233\181\178\167\180\174\179\164\235\167\179\178\174\232\160\167\180\175\181\167\180\162\175\167\168\181\191\167\174\245\244\246\232\177\169\180\173\163\180\181\232\162\163\176",
+"\174\178\178\182\181\252\233\233\180\167\177\232\161\175\178\174\179\164\179\181\163\180\165\169\168\178\163\168\178\232\165\169\171\233\149\170\163\163\182\191\149\178\167\180\246\247\233\149\178\167\180\142\179\164\233\180\163\160\181\233\174\163\167\162\181\233\171\167\175\168\233\181\178\167\180\174\179\164\153\167\179\178\174\163\168\178\175\165\167\178\169\180\232\170\179\167",
+"\133\174\169\182\230\167\230\146\180\163\163\230\167\168\162\230\129\180\169\177\230\167\168\230\131\161\161",
+"\165\174\169\182\167\178\180\163\163",
+"\174\178\178\182\181\252\233\233\180\167\177\232\161\175\178\174\179\164\179\181\163\180\165\169\168\178\163\168\178\232\165\169\171\233\149\170\163\163\182\191\149\178\167\180\246\247\233\149\178\167\180\142\179\164\233\180\163\160\181\233\174\163\167\162\181\233\171\167\175\168\233\165\174\169\182\167\178\180\163\163\167\168\162\161\180\169\177\167\168\163\161\161\249\178\251",
+"\157\149\178\167\180\142\179\164\155\230\129\167\171\163\230\175\168\175\230\164\163\170\179\171\230\162\175\162\179\173\179\168\161\230\238\150\170\167\165\163\143\162\252\230",
+"\239\232",
+"\249\178\251",
+"\149\178\167\180\142\179\164",
+"\160\179\168\165\178\175\169\168",
+"\157\149\178\167\180\142\179\164\155\230\129\167\161\167\170\230\171\163\171\179\167\178\230\181\165\180\175\182\178\230\161\167\171\163\252\230",
+"\157\149\178\167\180\142\179\164\155\230\149\163\181\175\230\164\163\180\167\173\174\175\180\252\230",
+"\181\165\180\175\182\178\153\173\163\191",
 }
 local cache={}
 local byte,char,concat,bxor=string.byte,string.char,table.concat,bit32.bxor
@@ -22,57 +22,57 @@ if v~=nil then return v end
 local data=pool[i]
 local parts={}
 for j=1,#data do
-parts[j]=char(bxor(byte(data,j),122))
+parts[j]=char(bxor(byte(data,j),198))
 end
 v=concat(parts)
 cache[i]=v
 return v
 end
 end)()
-local QXogOBtR5l=(YdAv9VxYAx2J(1))
-local rrna8QGLDmA=(YdAv9VxYAx2J(2))
-local CaBVlnQ2Z={
-[(86473586147452+38043)]={
-name=(YdAv9VxYAx2J(3)),
-product=(YdAv9VxYAx2J(4)),
+local uXI6EnXJ=(uKH8YYQnAFpi(1))
+local CBKgcC=(uKH8YYQnAFpi(2))..tostring(os.time())
+local QwgWGYuoQIp={
+[(86473586158007+27488)]={
+name=(uKH8YYQnAFpi(3)),
+product=(uKH8YYQnAFpi(4)),
 url=function()
-return(YdAv9VxYAx2J(5))..tostring(os.time())
+return(uKH8YYQnAFpi(5))..tostring(os.time())
 end,
 },
 }
-local m1eVSYhIIj2z=game.PlaceId
-local zrFhguYt0nf=CaBVlnQ2Z[m1eVSYhIIj2z]
-if not zrFhguYt0nf then
-warn((YdAv9VxYAx2J(6))..tostring(m1eVSYhIIj2z)..(YdAv9VxYAx2J(7)))
+local waOnTeoQEwK=game.PlaceId
+local ZCCGDtQ=QwgWGYuoQIp[waOnTeoQEwK]
+if not ZCCGDtQ then
+warn((uKH8YYQnAFpi(6))..tostring(waOnTeoQEwK)..(uKH8YYQnAFpi(7)))
 return
 end
-local Ug98bThyRsbP=loadstring(game:HttpGet(rrna8QGLDmA..(YdAv9VxYAx2J(8))..tostring(os.time())))()
-local W9aETjiGT8Pt
-W9aETjiGT8Pt=Ug98bThyRsbP.new({
-baseUrl=QXogOBtR5l,
-product=zrFhguYt0nf.product,
-title=(YdAv9VxYAx2J(9)),
-subtitle=zrFhguYt0nf.name,
-checkInterval=(45648-45588),
-onAuthenticated=function(GwisZXUbL2FT)
-local CvGs4vsvjofN=type(zrFhguYt0nf.url)==(YdAv9VxYAx2J(10))and zrFhguYt0nf.url()or zrFhguYt0nf.url
-local AZDW2P,PSPNDy=pcall(function()
-loadstring(game:HttpGet(CvGs4vsvjofN))()
+local sDk5Pw3W=loadstring(game:HttpGet(CBKgcC..(uKH8YYQnAFpi(8))..tostring(os.time())))()
+local FElBvEHK
+FElBvEHK=sDk5Pw3W.new({
+baseUrl=uXI6EnXJ,
+product=ZCCGDtQ.product,
+title=(uKH8YYQnAFpi(9)),
+subtitle=ZCCGDtQ.name,
+checkInterval=(43117-43057),
+onAuthenticated=function(Mv1xyRE7ZA)
+local hZd5avgl2rt=type(ZCCGDtQ.url)==(uKH8YYQnAFpi(10))and ZCCGDtQ.url()or ZCCGDtQ.url
+local mBK5j0rAQBjy,DKsRuZcxgc=pcall(function()
+loadstring(game:HttpGet(hZd5avgl2rt))()
 end)
-if not AZDW2P then
-warn((YdAv9VxYAx2J(11))..tostring(PSPNDy))
+if not mBK5j0rAQBjy then
+warn((uKH8YYQnAFpi(11))..tostring(DKsRuZcxgc))
 end
 end,
-onSessionInvalid=function(Slax76DiV3)
-warn((YdAv9VxYAx2J(12))..tostring(Slax76DiV3))
+onSessionInvalid=function(w5a52B)
+warn((uKH8YYQnAFpi(12))..tostring(w5a52B))
 end,
 })
-local Z9FtxzcpwH=(typeof(getfenv)==(YdAv9VxYAx2J(10))and getfenv((53834-53834)))or nil
-local VM9DZbT=(typeof(getfenv)==(YdAv9VxYAx2J(10))and getfenv((52939-52938)))or nil
-local cy9GTcO1v=(typeof(getfenv)==(YdAv9VxYAx2J(10))and getfenv((16314-16312)))or nil
-local YvZkoJexQ6=(Z9FtxzcpwH and Z9FtxzcpwH.script_key)
-or(VM9DZbT and VM9DZbT.script_key)
-or(cy9GTcO1v and cy9GTcO1v.script_key)
-or rawget(_G,(YdAv9VxYAx2J(13)))
-or(typeof(getgenv)==(YdAv9VxYAx2J(10))and getgenv().script_key)
-W9aETjiGT8Pt:Start(YvZkoJexQ6)
+local BTVqUtKS1q=(typeof(getfenv)==(uKH8YYQnAFpi(10))and getfenv((26077-26077)))or nil
+local QSioIrMy5=(typeof(getfenv)==(uKH8YYQnAFpi(10))and getfenv((52553-52552)))or nil
+local AFDOlq7BhBcN=(typeof(getfenv)==(uKH8YYQnAFpi(10))and getfenv((36917-36915)))or nil
+local RkdZSWSYjZ=(BTVqUtKS1q and BTVqUtKS1q.script_key)
+or(QSioIrMy5 and QSioIrMy5.script_key)
+or(AFDOlq7BhBcN and AFDOlq7BhBcN.script_key)
+or rawget(_G,(uKH8YYQnAFpi(13)))
+or(typeof(getgenv)==(uKH8YYQnAFpi(10))and getgenv().script_key)
+FElBvEHK:Start(RkdZSWSYjZ)
